@@ -1,32 +1,23 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { recipes as localRecipes } from '../data/recipes';
-import { fetchRecipesFromSupabase } from '../lib/recipesApi';
-import { isSupabaseConfigured } from '../lib/supabaseClient';
+import { api } from '../lib/api';
 import { RecipesContext } from './recipes-context';
 
 export function RecipesProvider({ children }) {
   const [recipes, setRecipes] = useState(localRecipes);
-  const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [source, setSource] = useState(isSupabaseConfigured ? 'checking' : 'local');
+  const [source, setSource] = useState('checking');
 
   const refreshRecipes = useCallback(async () => {
-    if (!isSupabaseConfigured) {
-      setRecipes(localRecipes);
-      setLoading(false);
-      setSource('local');
-      setError(null);
-      return localRecipes;
-    }
-
     setLoading(true);
 
     try {
-      const remoteRecipes = await fetchRecipesFromSupabase();
+      const remoteRecipes = await api.get('/api/recipes');
 
       if (remoteRecipes.length > 0) {
         setRecipes(remoteRecipes);
-        setSource('supabase');
+        setSource('server');
         setError(null);
         return remoteRecipes;
       }
@@ -70,7 +61,7 @@ export function RecipesProvider({ children }) {
     loading,
     error,
     source,
-    isRemote: source === 'supabase',
+    isRemote: source === 'server',
     refreshRecipes,
   }), [recipes, loading, error, source, refreshRecipes]);
 

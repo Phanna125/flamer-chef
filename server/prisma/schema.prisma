@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      String   @default("user")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  favorites       UserFavorite[]
+  cookingProgress CookingProgress[]
+
+  @@map("users")
+}
+
+model Recipe {
+  id         String   @id
+  nameEn     String   @map("name_en")
+  nameKm     String?  @map("name_km")
+  image      String
+  category   String
+  difficulty String
+  prepTime   Int      @default(0) @map("prep_time")
+  cookTime   Int      @default(0) @map("cook_time")
+  servings   Int      @default(1)
+  rating     Decimal  @default(0) @db.Decimal(2, 1)
+  dietary    String[] @default([])
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  ingredients RecipeIngredient[]
+  steps       RecipeStep[]
+  favoritedBy UserFavorite[]
+  progress    CookingProgress[]
+
+  @@map("recipes")
+}
+
+model RecipeIngredient {
+  id        Int     @id @default(autoincrement())
+  recipeId  String  @map("recipe_id")
+  name      String
+  amount    String?
+  essential Boolean @default(false)
+  sortOrder Int     @default(0) @map("sort_order")
+
+  recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@index([recipeId, sortOrder])
+  @@map("recipe_ingredients")
+}
+
+model RecipeStep {
+  id          Int     @id @default(autoincrement())
+  recipeId    String  @map("recipe_id")
+  instruction String
+  timer       Int?
+  tip         String?
+  sortOrder   Int     @default(0) @map("sort_order")
+
+  recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@index([recipeId, sortOrder])
+  @@map("recipe_steps")
+}
+
+model UserFavorite {
+  id        Int      @id @default(autoincrement())
+  userId    String   @map("user_id")
+  recipeId  String   @map("recipe_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, recipeId])
+  @@map("user_favorites")
+}
+
+model CookingProgress {
+  id           Int      @id @default(autoincrement())
+  userId       String   @map("user_id")
+  recipeId     String   @map("recipe_id")
+  currentStep  Int      @default(0) @map("current_step")
+  completed    Boolean  @default(false)
+  lastCookedAt DateTime @default(now()) @map("last_cooked_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, recipeId])
+  @@map("cooking_progress")
+}

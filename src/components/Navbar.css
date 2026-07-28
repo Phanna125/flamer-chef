@@ -1,243 +1,175 @@
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid #f3f4f6;
-  padding: 14px 0;
-  backdrop-filter: blur(18px);
+.floating-navbar-container {
+  position: fixed;
+  top: 24px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+  pointer-events: none;
 }
 
-.nav-content {
+.floating-pill-nav {
+  pointer-events: auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 8px 12px 8px 20px;
+  border-radius: 999px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  transition: all 0.3s ease;
 }
 
-.logo {
+.floating-logo {
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: #000000;
-  flex-shrink: 0;
-}
-
-.logo-icon {
-  width: 24px;
-  height: 24px;
-  background: linear-gradient(180deg, #ffe033 0%, #ffcc00 100%);
-  border-radius: 6px;
-  box-shadow: 0 8px 18px rgba(255, 204, 0, 0.26);
-}
-
-.logo-text {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-heading);
-  font-size: 1.22rem;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-main);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-size: 1.05rem;
 }
 
-.nav-links {
+.logo-icon-glow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFCC00 0%, #FF9F1C 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  margin-left: 24px;
-  flex: 1;
-  min-width: 0;
+  box-shadow: 0 4px 12px rgba(255, 204, 0, 0.4);
 }
 
-.nav-link {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #4b5563;
-  transition: color 0.25s ease, opacity 0.25s ease;
+.logo-chef-icon {
+  color: #1C1917;
+}
+
+.logo-brand {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
-.nav-link:hover,
-.nav-link.active {
-  color: #000000;
-}
-
-.nav-actions {
+.floating-dock {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-}
-
-.nav-search {
-  display: flex;
-  align-items: center;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 4px;
   border-radius: 999px;
-  padding: 8px 16px;
-  width: 250px;
-  min-height: 42px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.nav-search:focus-within {
-  border-color: rgba(255, 204, 0, 0.7);
-  box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.14);
-  background: #ffffff;
-}
-
-.nav-search .search-icon {
-  color: #9ca3af;
-  margin-right: 8px;
-  flex-shrink: 0;
-}
-
-.nav-search input {
-  background: transparent;
-  border: none;
-  outline: none;
-  font-size: 0.9rem;
-  width: 100%;
-  color: #374151;
-}
-
-.nav-search input::placeholder {
-  color: #9ca3af;
-}
-
-.user-btn {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
+.dock-item {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: #4b5563;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: #6B7280;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.25s ease;
 }
 
-.user-btn:hover {
-  background: #f3f4f6;
-  color: #000000;
-  border-color: #d1d5db;
+.dock-item:hover {
+  color: #1C1917;
 }
 
-@media (max-width: 1080px) {
-  .nav-links {
-    gap: 18px;
-    margin-left: 12px;
-  }
-
-  .nav-search {
-    width: 210px;
-  }
+.dock-item.active {
+  color: #1C1917;
 }
 
-@media (max-width: 820px) {
-  .navbar {
-    padding: 10px 0;
+.dock-icon {
+  position: relative;
+  z-index: 2;
+}
+
+.dock-label {
+  position: relative;
+  z-index: 2;
+}
+
+.active-indicator-pill {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .floating-navbar-container {
+    top: auto;
+    bottom: 20px;
   }
 
-  .nav-content {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: start;
-    gap: 12px;
-  }
-
-  .logo {
-    align-items: flex-start;
+  .floating-pill-nav {
+    padding: 6px 10px;
     gap: 10px;
   }
 
-  .logo-icon {
-    width: 20px;
-    height: 28px;
-    border-radius: 6px;
-    margin-top: 4px;
-  }
-
-  .logo-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 0.98rem;
-  }
-
-  .nav-links {
-    margin-left: 0;
-    justify-content: center;
-    align-content: start;
-    flex-wrap: wrap;
-    row-gap: 6px;
-    column-gap: 14px;
-    padding-top: 2px;
-  }
-
-  .nav-link {
-    font-size: 0.76rem;
-    line-height: 1.1;
-    text-align: center;
-  }
-
-  .nav-actions {
-    gap: 8px;
-  }
-
-  .nav-search {
-    width: 42px;
-    min-width: 42px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .nav-search .search-icon {
-    margin-right: 0;
-  }
-
-  .nav-search input {
+  .logo-brand {
     display: none;
   }
 
-  .user-btn {
-    width: 42px;
-    height: 42px;
+  .dock-label {
+    display: none;
+  }
+
+  .dock-item {
+    padding: 10px 14px;
   }
 }
 
-@media (max-width: 560px) {
-  .navbar {
-    padding: 8px 0;
-  }
+/* =========================================
+   ANIME / KAWAII NAVBAR OVERRIDES
+   ========================================= */
+.anime-nav .floating-pill-nav {
+  background: var(--anime-glass);
+  border: 1px solid var(--anime-glass-border);
+  box-shadow: 0 16px 40px rgba(255, 141, 161, 0.15), 0 4px 12px rgba(255, 141, 161, 0.08);
+  font-family: var(--anime-font);
+}
 
-  .nav-content {
-    gap: 10px;
-  }
+.anime-nav .logo-brand {
+  font-family: var(--anime-font);
+  color: var(--anime-text-main);
+  font-weight: 900;
+}
 
-  .logo-text {
-    font-size: 0.94rem;
-  }
+.anime-nav .logo-icon-glow {
+  background: linear-gradient(135deg, var(--anime-primary) 0%, var(--anime-accent) 100%);
+  box-shadow: 0 4px 12px rgba(255, 141, 161, 0.4);
+}
 
-  .nav-links {
-    column-gap: 12px;
-    row-gap: 4px;
-    justify-content: start;
-  }
+.anime-nav .logo-chef-icon {
+  color: #FFFFFF;
+}
 
-  .nav-link {
-    font-size: 0.74rem;
-  }
+.anime-nav .floating-dock {
+  background: rgba(255, 255, 255, 0.4);
+}
 
-  .nav-search,
-  .user-btn {
-    width: 38px;
-    min-width: 38px;
-    height: 38px;
-  }
+.anime-nav .dock-item {
+  color: var(--anime-text-muted);
+}
+
+.anime-nav .dock-item:hover,
+.anime-nav .dock-item.active {
+  color: var(--anime-primary);
+}
+
+.anime-nav .active-indicator-pill {
+  background: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(255, 141, 161, 0.2);
 }

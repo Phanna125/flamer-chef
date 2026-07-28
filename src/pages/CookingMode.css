@@ -626,3 +626,116 @@
     font-size: 0.85rem;
   }
 }
+
+/* =========================================
+   ANIME / KAWAII COOKING MODE OVERRIDES
+   ========================================= */
+.anime-theme.cooking-mode-page {
+  background: var(--anime-bg);
+  background-image: radial-gradient(var(--anime-secondary) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Visual Novel Dialogue Box Style for Instructions */
+.anime-theme .cooking-instruction-card {
+  background: rgba(43, 31, 34, 0.85); /* Dark translucent VN box */
+  border: 2px solid var(--anime-primary);
+  box-shadow: 0 0 20px rgba(255, 141, 161, 0.4), inset 0 0 20px rgba(255, 141, 161, 0.2);
+  color: #FFF;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.anime-theme .cooking-instruction-card h2 {
+  color: var(--anime-primary);
+  font-family: var(--anime-font);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.anime-theme .instruction-support {
+  color: #F8F9FA;
+  font-size: 1.15rem;
+  font-family: var(--anime-font);
+  letter-spacing: 0.5px;
+}
+
+.anime-theme .instruction-kicker {
+  color: var(--anime-accent);
+}
+
+.anime-theme .detail-card {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #FFF;
+}
+
+.anime-theme .detail-card p {
+  color: #D1D5DB;
+}
+
+.anime-theme .detail-label {
+  color: var(--anime-secondary);
+}
+
+.anime-theme .detail-card-accent {
+  background: rgba(255, 141, 161, 0.15);
+  border-color: var(--anime-primary);
+}
+
+/* Ingredients Panel */
+.anime-theme .ingredients-panel {
+  background: var(--anime-glass);
+  border-color: var(--anime-primary);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(255, 141, 161, 0.15);
+}
+
+.anime-theme .ingredient-check-item {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px dashed rgba(255, 141, 161, 0.3);
+}
+
+.anime-theme .ingredient-check-item-active {
+  background: rgba(255, 141, 161, 0.1);
+  border: 1px solid var(--anime-primary);
+}
+
+.anime-theme .ingredient-checkmark-active {
+  background: var(--anime-primary);
+  border-color: var(--anime-primary);
+  color: #FFF;
+}
+
+/* Nav Buttons */
+.anime-theme .cooking-nav-btn-primary {
+  background: linear-gradient(135deg, var(--anime-primary) 0%, #FFB3C1 100%);
+  color: #FFF;
+  box-shadow: 0 10px 20px rgba(255, 141, 161, 0.4);
+}
+
+.anime-theme .cooking-nav-btn-secondary {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--anime-text-main);
+  border: 1px solid var(--anime-primary);
+}
+
+/* Topbar */
+.anime-theme .cooking-topbar {
+  background: rgba(255, 245, 248, 0.85);
+  border-bottom: 2px solid var(--anime-primary);
+}
+
+.anime-theme .cooking-brand-icon {
+  background: var(--anime-primary);
+  color: white;
+  box-shadow: 0 8px 16px rgba(255, 141, 161, 0.4);
+}
+
+.anime-theme .cooking-progress-fill {
+  background: var(--anime-primary);
+  box-shadow: 0 0 12px var(--anime-primary);
+}
+
+.anime-theme .progress-label {
+  color: var(--anime-primary);
+}

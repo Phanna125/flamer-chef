@@ -1,147 +1,99 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchAdminMembership } from '../lib/adminApi';
-import { isSupabaseConfigured, supabase } from '../lib/supabaseClient';
+import { api, getToken, setToken, removeToken } from '../lib/api';
 import { AuthContext } from './auth-context';
 
 export function AuthProvider({ children }) {
-  const [session, setSession] = useState(null);
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [loading, setLoading] = useState(true);
   const [membershipLoading, setMembershipLoading] = useState(false);
-  const [membership, setMembership] = useState(null);
   const [membershipError, setMembershipError] = useState(null);
 
-  const refreshMembership = useCallback(async (nextUser = user) => {
-    if (!isSupabaseConfigured || !supabase || !nextUser?.id) {
-      setMembership(null);
+  const refreshMembership = useCallback(async (nextUser = null) => {
+    const targetUser = nextUser || user;
+
+    if (!targetUser?.id) {
       setMembershipError(null);
       setMembershipLoading(false);
       return null;
     }
 
-    setMembershipLoading(true);
-
-    try {
-      const nextMembership = await fetchAdminMembership(nextUser.id);
-      setMembership(nextMembership);
-      setMembershipError(null);
-      return nextMembership;
-    } catch (error) {
-      const friendlyError = error instanceof Error
-        ? error
-        : new Error('Failed to verify admin access.');
-      setMembership(null);
-      setMembershipError(friendlyError);
-      return null;
-    } finally {
-      setMembershipLoading(false);
-    }
+    // Role is already part of the user object from /api/auth/me
+    // No separate membership check needed
+    setMembershipLoading(false);
+    setMembershipError(null);
+    return { role: targetUser.role };
   }, [user]);
 
   useEffect(() => {
-    if (!isSupabaseConfigured || !supabase) {
-      setLoading(false);
-      return undefined;
-    }
-
     let active = true;
 
     async function bootstrapSession() {
-      const { data, error } = await supabase.auth.getSession();
+      const token = getToken();
 
-      if (!active) {
-        return;
-      }
-
-      if (error) {
+      if (!token) {
         setLoading(false);
         return;
       }
 
-      const nextSession = data.session ?? null;
-      setSession(nextSession);
-      setUser(nextSession?.user ?? null);
-      setLoading(false);
+      try {
+        const userData = await api.get('/api/auth/me');
+
+        if (!active) return;
+
+        setUser(userData);
+      } catch {
+        // Token invalid or expired
+        removeToken();
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
     }
 
     bootstrapSession();
 
-    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession ?? null);
-      setUser(nextSession?.user ?? null);
-      setLoading(false);
-    });
-
     return () => {
       active = false;
-      data.subscription.unsubscribe();
     };
   }, []);
 
-  useEffect(() => {
-    refreshMembership(user);
-  }, [refreshMembership, user]);
-
   const signInWithPassword = useCallback(async ({ email, password }) => {
-    if (!supabase) {
-      throw new Error('Supabase is not configured.');
-    }
-
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-
-    if (error) {
-      throw error;
-    }
+    const data = await api.post('/api/auth/login', { email, password });
+    setToken(data.token);
+    setUser(data.user);
   }, []);
 
   const signUpWithPassword = useCallback(async ({ email, password }) => {
-    if (!supabase) {
-      throw new Error('Supabase is not configured.');
-    }
-
-    const { data, error } = await supabase.auth.signUp({ email, password });
-
-    if (error) {
-      throw error;
-    }
-
+    const data = await api.post('/api/auth/register', { email, password });
+    setToken(data.token);
+    setUser(data.user);
     return data;
   }, []);
 
   const signOut = useCallback(async () => {
-    if (!supabase) {
-      return;
-    }
-
-    const { error } = await supabase.auth.signOut();
-
-    if (error) {
-      throw error;
-    }
-
-    setMembership(null);
+    removeToken();
+    setUser(null);
     setMembershipError(null);
   }, []);
 
   const value = useMemo(() => ({
-    session,
+    session: user ? { user } : null,
     user,
     loading,
-    membership,
+    membership: user?.role === 'admin' ? { role: 'admin' } : null,
     membershipLoading,
     membershipError,
-    isConfigured: isSupabaseConfigured,
+    isConfigured: true,
     isAuthenticated: Boolean(user),
-    isAdmin: Boolean(membership?.role === 'admin'),
+    isAdmin: user?.role === 'admin',
     signInWithPassword,
     signUpWithPassword,
     signOut,
     refreshMembership,
   }), [
-    session,
     user,
     loading,
-    membership,
     membershipLoading,
     membershipError,
     signInWithPassword,

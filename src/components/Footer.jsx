@@ -13,7 +13,7 @@ const socialLinks = [
 ];
 
 const navigationLinks = [
-  { label: 'ទំព័រដើម', to: '/' },
+  { label: 'ទំព័រដើម', to: '/home' },
   { label: 'ស្វែងរកម្ហូប', to: '/search' },
   { label: 'Portfolio', href: externalProfiles.portfolio },
   { label: 'GitHub', href: externalProfiles.github },

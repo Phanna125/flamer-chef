@@ -1,5 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap');
+
 :root {
-  /* Color Palette - Light Theme with Yellow Accent */
+  /* Color Palette - Light Theme with Yellow Accent (Original) */
   --primary-400: #FFE033; 
   --primary-500: #FFCC00; /* Main Yellow from design */
   --primary-600: #E6B800; 
@@ -17,6 +19,41 @@
   /* Fonts */
   --font-heading: 'Outfit', sans-serif;
   --font-body: 'Inter', sans-serif;
+
+  /* =========================================
+     ANIME COZY/KAWAII THEME VARIABLES
+     ========================================= */
+  --anime-bg: #FFF5F8; /* Soft Sakura Pink */
+  --anime-card-bg: #FFFFFF;
+  --anime-primary: #FF8DA1; /* Vibrant Sakura Pink */
+  --anime-primary-hover: #FF758F;
+  --anime-secondary: #A3C4F3; /* Soft Sky Blue */
+  --anime-accent: #FFD166; /* Warm Sun Yellow */
+  --anime-text-main: #5D4037; /* Warm Chocolate Brown */
+  --anime-text-muted: #8D6E63;
+  --anime-glass: rgba(255, 255, 255, 0.7);
+  --anime-glass-border: rgba(255, 255, 255, 0.9);
+  
+  /* Anime Fonts */
+  --anime-font: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
+}
+
+/* Base class to apply Anime styles to inner pages */
+.anime-theme {
+  font-family: var(--anime-font);
+  background-color: var(--anime-bg);
+  color: var(--anime-text-main);
+}
+
+.anime-theme h1, 
+.anime-theme h2, 
+.anime-theme h3, 
+.anime-theme h4, 
+.anime-theme h5, 
+.anime-theme h6 {
+  font-family: var(--anime-font);
+  color: var(--anime-text-main);
+  font-weight: 800;
 }
 
 * {
@@ -31,6 +68,10 @@ body {
   color: var(--text-main);
   line-height: 1.6;
   min-height: 100vh;
+}
+
+.main-content {
+  padding-top: 90px;
 }
 
 h1, h2, h3, h4, h5, h6 {

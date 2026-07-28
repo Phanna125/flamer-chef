@@ -654,3 +654,78 @@
     padding: 16px;
   }
 }
+
+/* =========================================
+   ANIME / KAWAII HOME PAGE OVERRIDES
+   ========================================= */
+.anime-theme .hero-section {
+  background: linear-gradient(135deg, var(--anime-primary) 0%, var(--anime-secondary) 100%);
+  box-shadow: 0 18px 44px rgba(255, 141, 161, 0.2);
+}
+.anime-theme .hero-title {
+  font-family: var(--anime-font);
+}
+.anime-theme .hero-subtitle {
+  color: #FFFFFF;
+}
+.anime-theme .search-bar-pill {
+  box-shadow: 0 12px 24px rgba(255, 141, 161, 0.2);
+}
+.anime-theme .search-btn-yellow {
+  background: var(--anime-accent);
+  color: var(--anime-text-main);
+  box-shadow: 0 8px 16px rgba(255, 209, 102, 0.4);
+}
+.anime-theme .suggested-tag-dark {
+  background: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.anime-theme .promo-card {
+  box-shadow: 0 18px 40px rgba(255, 141, 161, 0.15);
+  background-color: var(--anime-secondary);
+}
+.anime-theme .promo-tag {
+  color: var(--anime-primary);
+}
+.anime-theme .promo-action-btn {
+  background: var(--anime-accent);
+}
+.anime-theme .category-item {
+  background: var(--anime-glass);
+  border: 1px solid var(--anime-glass-border);
+  box-shadow: 0 10px 20px rgba(255, 141, 161, 0.08);
+}
+.anime-theme .category-icon {
+  box-shadow: 0 8px 16px rgba(255, 141, 161, 0.12);
+}
+.anime-theme .bg-orange-light { background-color: #FFE5D9; }
+.anime-theme .bg-blue-light { background-color: #D8E2DC; }
+.anime-theme .bg-yellow-light { background-color: #FFF1E6; }
+.anime-theme .bg-green-light { background-color: #E8E8E4; }
+.anime-theme .bg-red-light { background-color: #FCD5CE; }
+
+.anime-theme .recipe-card-modern {
+  background: var(--anime-card-bg);
+  border: 1px solid rgba(255, 141, 161, 0.1);
+  box-shadow: 0 10px 24px rgba(255, 141, 161, 0.08);
+  border-radius: 24px;
+}
+.anime-theme .recipe-card-modern:hover {
+  box-shadow: 0 16px 32px rgba(255, 141, 161, 0.16);
+  border-color: rgba(255, 141, 161, 0.3);
+}
+.anime-theme .heart-btn {
+  color: var(--anime-primary);
+}
+.anime-theme .tag-yellow {
+  background: var(--anime-accent);
+}
+.anime-theme .tag-dark {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--anime-text-main);
+}
+.anime-theme .recipe-title {
+  color: var(--anime-text-main);
+  font-family: var(--anime-font);
+}

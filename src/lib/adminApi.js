@@ -1,15 +1,4 @@
-import { supabase, isSupabaseConfigured } from './supabaseClient';
-import { fetchRecipesFromSupabase } from './recipesApi';
-
-const IMAGE_BUCKET = 'recipe-images';
-
-function requireSupabase() {
-  if (!isSupabaseConfigured || !supabase) {
-    throw new Error('Supabase is not configured.');
-  }
-
-  return supabase;
-}
+import { api } from './api';
 
 function slugifyRecipeId(value) {
   return String(value || '')
@@ -105,18 +94,6 @@ function mapRecipeFormToPayload(recipeForm) {
   };
 }
 
-function createFriendlyError(error, fallbackMessage) {
-  if (error instanceof Error && error.message) {
-    return error;
-  }
-
-  if (error && typeof error === 'object' && 'message' in error && typeof error.message === 'string') {
-    return new Error(error.message);
-  }
-
-  return new Error(fallbackMessage);
-}
-
 export function recipeToFormValues(recipe) {
   return {
     id: recipe.id,
@@ -166,120 +143,40 @@ export function createEmptyRecipeForm() {
 }
 
 export async function fetchAdminMembership(userId) {
-  const client = requireSupabase();
-
   if (!userId) {
     return null;
   }
 
-  const { data, error } = await client
-    .from('admin_users')
-    .select('user_id, email, role, created_at')
-    .eq('user_id', userId)
-    .maybeSingle();
-
-  if (error) {
-    if (error.code === '42P01' || error.code === 'PGRST205') {
-      return null;
+  try {
+    const user = await api.get('/api/auth/me');
+    if (user && user.role === 'admin') {
+      return { user_id: user.id, email: user.email, role: user.role, created_at: user.createdAt };
     }
-
-    throw createFriendlyError(error, 'Failed to check admin membership.');
+    return null;
+  } catch {
+    return null;
   }
-
-  return data;
 }
 
 export async function saveRecipeToSupabase(recipeForm) {
-  const client = requireSupabase();
   const payload = mapRecipeFormToPayload(recipeForm);
-
-  const { error: recipeError } = await client
-    .from('recipes')
-    .upsert(payload.recipe, { onConflict: 'id' });
-
-  if (recipeError) {
-    throw createFriendlyError(recipeError, 'Failed to save recipe.');
-  }
-
-  const { error: deleteIngredientsError } = await client
-    .from('recipe_ingredients')
-    .delete()
-    .eq('recipe_id', payload.recipeId);
-
-  if (deleteIngredientsError) {
-    throw createFriendlyError(deleteIngredientsError, 'Failed to refresh recipe ingredients.');
-  }
-
-  const { error: deleteStepsError } = await client
-    .from('recipe_steps')
-    .delete()
-    .eq('recipe_id', payload.recipeId);
-
-  if (deleteStepsError) {
-    throw createFriendlyError(deleteStepsError, 'Failed to refresh recipe steps.');
-  }
-
-  const { error: ingredientsError } = await client
-    .from('recipe_ingredients')
-    .insert(payload.ingredients);
-
-  if (ingredientsError) {
-    throw createFriendlyError(ingredientsError, 'Failed to save recipe ingredients.');
-  }
-
-  const { error: stepsError } = await client
-    .from('recipe_steps')
-    .insert(payload.steps);
-
-  if (stepsError) {
-    throw createFriendlyError(stepsError, 'Failed to save cooking steps.');
-  }
-
-  const recipes = await fetchRecipesFromSupabase();
-  return recipes.find((recipe) => recipe.id === payload.recipeId) || null;
+  const savedRecipe = await api.post('/api/recipes', payload);
+  return savedRecipe;
 }
 
 export async function deleteRecipeFromSupabase(recipeId) {
-  const client = requireSupabase();
-
-  const { error } = await client
-    .from('recipes')
-    .delete()
-    .eq('id', recipeId);
-
-  if (error) {
-    throw createFriendlyError(error, 'Failed to delete recipe.');
-  }
+  await api.delete(`/api/recipes/${recipeId}`);
 }
 
 export async function uploadRecipeImage(file, recipeId) {
-  const client = requireSupabase();
-
   if (!file) {
     throw new Error('Choose an image file first.');
   }
 
-  const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg';
-  const safeRecipeId = slugifyRecipeId(recipeId || file.name) || 'recipe-image';
-  const filePath = `${safeRecipeId}/${Date.now()}.${extension}`;
-
-  const { error: uploadError } = await client
-    .storage
-    .from(IMAGE_BUCKET)
-    .upload(filePath, file, {
-      cacheControl: '3600',
-      contentType: file.type || undefined,
-      upsert: false,
-    });
-
-  if (uploadError) {
-    throw createFriendlyError(uploadError, 'Failed to upload recipe image.');
-  }
-
-  const { data } = client.storage.from(IMAGE_BUCKET).getPublicUrl(filePath);
+  const result = await api.upload('/api/upload/image', file, { recipeId: recipeId || '' });
 
   return {
-    filePath,
-    publicUrl: data.publicUrl,
+    filePath: result.filePath,
+    publicUrl: result.publicUrl,
   };
 }

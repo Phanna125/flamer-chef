@@ -96,3 +96,56 @@
   align-items: center;
   gap: 4px;
 }
+
+/* =========================================
+   ANIME / KAWAII RECIPE CARD OVERRIDES
+   ========================================= */
+.anime-theme .recipe-card {
+  background: var(--anime-card-bg);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 141, 161, 0.1);
+  box-shadow: 0 10px 24px rgba(255, 141, 161, 0.08);
+}
+
+.anime-theme .recipe-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 32px rgba(255, 141, 161, 0.16);
+  border-color: rgba(255, 141, 161, 0.3);
+}
+
+.anime-theme .card-image-wrap {
+  border-radius: 24px 24px 0 0;
+  height: 220px;
+}
+
+.anime-theme .recipe-title-en {
+  color: var(--anime-text-main);
+  font-family: var(--anime-font);
+  font-weight: 800;
+}
+
+.anime-theme .recipe-title-km {
+  color: var(--anime-text-muted);
+  font-family: var(--anime-font);
+  font-weight: 600;
+}
+
+.anime-theme .badge-match {
+  background: var(--anime-glass);
+  color: var(--anime-text-main);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 12px rgba(255, 141, 161, 0.2);
+  font-family: var(--anime-font);
+}
+
+.anime-theme .badge-difficulty {
+  font-family: var(--anime-font);
+}
+
+.anime-theme .recipe-meta {
+  color: var(--anime-text-muted);
+}
+
+.anime-theme .meta-item.text-primary {
+  color: var(--anime-primary);
+}

@@ -1316,3 +1316,67 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   ANIME / KAWAII RECIPE DETAIL OVERRIDES
+   ========================================= */
+.anime-theme .recipe-detail-page {
+  background: var(--anime-bg);
+  background-image: repeating-linear-gradient(45deg, rgba(255,141,161,0.05) 0px, rgba(255,141,161,0.05) 2px, transparent 2px, transparent 10px);
+}
+
+.anime-theme .recipe-hero-card {
+  border-radius: 24px;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 16px 32px rgba(255, 141, 161, 0.2);
+}
+
+.anime-theme .recipe-hero-title {
+  font-family: var(--anime-font);
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0 var(--anime-primary), -2px -2px 0 var(--anime-primary), 2px -2px 0 var(--anime-primary), -2px 2px 0 var(--anime-primary);
+}
+
+.anime-theme .recipe-stat-card,
+.anime-theme .recipe-ingredients-card,
+.anime-theme .recipe-method-card,
+.anime-theme .related-recipe-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--anime-primary);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 rgba(255, 141, 161, 0.2); /* Manga-like drop shadow */
+}
+
+.anime-theme .recipe-panel-header h2,
+.anime-theme .recipe-step-meta h3 {
+  color: var(--anime-primary);
+  font-family: var(--anime-font);
+}
+
+.anime-theme .recipe-step-card {
+  border-bottom: 2px dashed rgba(255, 141, 161, 0.3);
+}
+
+.anime-theme .recipe-step-marker span {
+  background: var(--anime-primary);
+  color: #FFFFFF;
+  border: none;
+}
+
+.anime-theme .recipe-ingredient-item-active {
+  background: rgba(255, 141, 161, 0.1);
+  border-color: var(--anime-primary);
+}
+
+.anime-theme .recipe-ingredient-check-active {
+  background: var(--anime-primary);
+  border-color: var(--anime-primary);
+  color: #FFFFFF;
+}
+
+.anime-theme .recipe-cook-btn {
+  background: linear-gradient(135deg, var(--anime-primary) 0%, #FFB3C1 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 16px rgba(255, 141, 161, 0.4);
+}

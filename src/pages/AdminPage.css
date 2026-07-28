@@ -541,3 +541,90 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   ANIME / KAWAII ADMIN PAGE OVERRIDES
+   ========================================= */
+.anime-theme .admin-page {
+  background: var(--anime-bg);
+  background-image: radial-gradient(var(--anime-secondary) 1px, transparent 1px);
+  background-size: 20px 20px;
+  min-height: 100vh;
+}
+
+.anime-theme .admin-hero,
+.anime-theme .admin-state-card,
+.anime-theme .admin-sidebar,
+.anime-theme .admin-editor,
+.anime-theme .admin-auth-card,
+.anime-theme .admin-auth-help,
+.anime-theme .admin-form-section {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 141, 161, 0.3);
+  border-radius: 24px;
+  box-shadow: 0 12px 36px rgba(255, 141, 161, 0.1);
+}
+
+.anime-theme .admin-hero h1,
+.anime-theme .admin-state-card h2,
+.anime-theme .admin-auth-header h2,
+.anime-theme .admin-editor-header h2 {
+  font-family: var(--anime-font);
+  color: var(--anime-primary);
+}
+
+.anime-theme .admin-hero-tag,
+.anime-theme .admin-editor-tag,
+.anime-theme .admin-status-chip {
+  background: var(--anime-primary);
+  color: #FFF;
+  font-family: var(--anime-font);
+}
+
+.anime-theme .admin-sql-block {
+  background: #2B1F22;
+  border-radius: 16px;
+  border: 1px solid var(--anime-primary);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.anime-theme .admin-recipe-item {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px dashed rgba(255, 141, 161, 0.4);
+}
+
+.anime-theme .admin-recipe-item:hover,
+.anime-theme .admin-recipe-item-active {
+  background: rgba(255, 141, 161, 0.15);
+  border-color: var(--anime-primary);
+}
+
+.anime-theme .admin-auth-form input,
+.anime-theme .admin-recipe-form input,
+.anime-theme .admin-recipe-form textarea,
+.anime-theme .admin-recipe-form select,
+.anime-theme .admin-search-label input {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 141, 161, 0.3);
+}
+
+.anime-theme .admin-auth-form input:focus,
+.anime-theme .admin-recipe-form input:focus,
+.anime-theme .admin-recipe-form textarea:focus,
+.anime-theme .admin-recipe-form select:focus,
+.anime-theme .admin-search-label input:focus {
+  border-color: var(--anime-primary);
+  box-shadow: 0 0 0 4px rgba(255, 141, 161, 0.2);
+}
+
+.anime-theme .admin-upload-button {
+  background: var(--anime-primary);
+  box-shadow: 0 4px 12px rgba(255, 141, 161, 0.3);
+  border: none;
+}
+
+.anime-theme .admin-step-badge {
+  background: var(--anime-primary);
+  color: #FFF;
+}

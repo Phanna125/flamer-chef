@@ -155,7 +155,7 @@ function AdminPage() {
         setAuthMessage('Signed in successfully. Checking admin access now.');
       } else {
         await signUpWithPassword(authValues);
-        setAuthMessage('Account created. If email confirmation is enabled in Supabase, confirm it first, then sign in.');
+        setAuthMessage('Account created. You can now sign in.');
       }
     } catch (error) {
       setAuthError(error instanceof Error ? error.message : 'Authentication failed.');
@@ -266,7 +266,7 @@ function AdminPage() {
 
       updateSaveState({
         saving: false,
-        message: 'Recipe saved to Supabase successfully.',
+        message: 'Recipe saved successfully.',
       });
     } catch (error) {
       updateSaveState({
@@ -371,7 +371,7 @@ function AdminPage() {
       <div className="container admin-page-inner">
         <header className="admin-hero glass-panel">
           <div>
-            <span className="admin-hero-tag">Supabase Admin</span>
+            <span className="admin-hero-tag">Admin Dashboard</span>
             <h1>Manage recipes, images, and your owner access</h1>
             <p>
               This dashboard gives you a real backend workflow: sign in, upload food images,
@@ -381,7 +381,7 @@ function AdminPage() {
           <div className="admin-hero-status">
             <div className="admin-status-chip">
               <ShieldCheck size={18} />
-              <span>{source === 'supabase' ? 'Live data from Supabase' : 'Local fallback active'}</span>
+              <span>{source === 'server' ? 'Live data from server' : 'Local fallback active'}</span>
             </div>
             {isAuthenticated && (
               <button type="button" className="btn-secondary admin-signout-btn" onClick={handleSignOut}>
@@ -394,9 +394,9 @@ function AdminPage() {
 
         {!isConfigured && (
           <section className="admin-state-card glass-panel">
-            <h2>Supabase is not configured yet</h2>
+            <h2>Server is not configured yet</h2>
             <p>
-              Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to your env file, then restart the app.
+              Make sure the Express server is running on port 5000, then reload this page.
             </p>
           </section>
         )}
@@ -405,7 +405,7 @@ function AdminPage() {
           <section className="admin-state-card glass-panel">
             <LoaderCircle size={26} className="spin" />
             <h2>Checking your admin session...</h2>
-            <p>We are verifying Supabase auth and your admin access.</p>
+            <p>We are verifying your admin session.</p>
           </section>
         )}
 
@@ -414,7 +414,7 @@ function AdminPage() {
             <div className="admin-auth-card glass-panel">
               <div className="admin-auth-header">
                 <h2>{authMode === 'signIn' ? 'Admin sign in' : 'Create owner account'}</h2>
-                <p>Use your Supabase email/password account to access the dashboard.</p>
+                <p>Use your admin email/password to access the dashboard.</p>
               </div>
 
               <div className="admin-auth-toggle">
@@ -475,7 +475,7 @@ function AdminPage() {
               <h3>What happens next?</h3>
               <ul>
                 <li>Create your owner account once.</li>
-                <li>Promote that account into `admin_users` in Supabase.</li>
+                <li>Promote that account to admin in the database.</li>
                 <li>Come back here and refresh access.</li>
               </ul>
             </aside>
@@ -744,7 +744,7 @@ function AdminPage() {
                 <section className="admin-form-section admin-image-section">
                   <div className="admin-section-heading">
                     <h3>Recipe image</h3>
-                    <p>Paste a URL or upload directly to Supabase Storage.</p>
+                    <p>Paste a URL or upload an image directly.</p>
                   </div>
 
                   <div className="admin-image-layout">
@@ -772,7 +772,7 @@ function AdminPage() {
                       </label>
 
                       <label className="admin-upload-field">
-                        <span>Upload image to Supabase</span>
+                        <span>Upload image</span>
                         <input type="file" accept="image/*" onChange={handleUploadImage} />
                         <span className="admin-upload-button">
                           {saveState.uploading ? (
