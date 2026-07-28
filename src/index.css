@@ -21,28 +21,30 @@
   --font-body: 'Inter', sans-serif;
 
   /* =========================================
-     ANIME COZY/KAWAII THEME VARIABLES
+     CARTOON / NEO-BRUTALISM THEME VARIABLES
      ========================================= */
-  --anime-bg: #FFF5F8; /* Soft Sakura Pink */
-  --anime-card-bg: #FFFFFF;
-  --anime-primary: #FF8DA1; /* Vibrant Sakura Pink */
-  --anime-primary-hover: #FF758F;
-  --anime-secondary: #A3C4F3; /* Soft Sky Blue */
-  --anime-accent: #FFD166; /* Warm Sun Yellow */
-  --anime-text-main: #5D4037; /* Warm Chocolate Brown */
-  --anime-text-muted: #8D6E63;
-  --anime-glass: rgba(255, 255, 255, 0.7);
-  --anime-glass-border: rgba(255, 255, 255, 0.9);
+  --cartoon-bg: #FFE033; /* Main Yellow Background */
+  --cartoon-card-bg: #FFFFFF;
+  --cartoon-primary: #FFCC00; /* Main Yellow */
+  --cartoon-secondary: #FF8DA1; /* Accent Pink */
+  --cartoon-accent: #33A1FF; /* Accent Blue */
+  --cartoon-border: #000000;
+  --cartoon-text-main: #000000;
+  --cartoon-text-muted: #333333;
+  --cartoon-shadow: 4px 4px 0px #000000;
+  --cartoon-shadow-hover: 6px 6px 0px #000000;
   
-  /* Anime Fonts */
-  --anime-font: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
+  /* Cartoon Fonts */
+  --cartoon-font: 'M PLUS Rounded 1c', 'Nunito', sans-serif;
 }
 
-/* Base class to apply Anime styles to inner pages */
+/* Base class to apply Cartoon styles */
 .anime-theme {
-  font-family: var(--anime-font);
-  background-color: var(--anime-bg);
-  color: var(--anime-text-main);
+  font-family: var(--cartoon-font);
+  background-color: var(--cartoon-bg);
+  color: var(--cartoon-text-main);
+  background-image: radial-gradient(#000000 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .anime-theme h1, 
@@ -51,9 +53,22 @@
 .anime-theme h4, 
 .anime-theme h5, 
 .anime-theme h6 {
-  font-family: var(--anime-font);
-  color: var(--anime-text-main);
-  font-weight: 800;
+  font-family: var(--cartoon-font);
+  color: var(--cartoon-text-main);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
 }
 
 * {
@@ -102,44 +117,70 @@ button {
 .text-white { color: #FFFFFF; }
 
 .glass-panel {
-  background: var(--bg-card);
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Soft shadow instead of border */
+  background: var(--cartoon-card-bg);
+  border-radius: 12px;
+  border: 3px solid var(--cartoon-border);
+  box-shadow: var(--cartoon-shadow);
+  transition: all 0.2s ease;
+}
+
+.glass-panel:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--cartoon-shadow-hover);
 }
 
 .btn-primary {
-  background: var(--primary-500);
-  color: var(--text-main);
-  font-weight: 600;
+  background: var(--cartoon-primary);
+  color: var(--cartoon-text-main);
+  font-weight: 800;
   padding: 12px 24px;
-  border-radius: 999px; /* Pill shape */
-  transition: all 0.3s ease;
+  border-radius: 8px;
+  border: 3px solid var(--cartoon-border);
+  box-shadow: var(--cartoon-shadow);
+  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  text-transform: uppercase;
 }
 
 .btn-primary:hover {
-  background: var(--primary-600);
-  transform: translateY(-2px);
+  background: var(--cartoon-primary);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--cartoon-shadow-hover);
+}
+
+.btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
 }
 
 .btn-secondary {
-  background: #F3F4F6;
-  color: var(--text-main);
-  font-weight: 600;
+  background: var(--cartoon-card-bg);
+  color: var(--cartoon-text-main);
+  font-weight: 800;
   padding: 12px 24px;
-  border-radius: 999px;
-  transition: all 0.3s ease;
+  border-radius: 8px;
+  border: 3px solid var(--cartoon-border);
+  box-shadow: var(--cartoon-shadow);
+  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  text-transform: uppercase;
 }
 
 .btn-secondary:hover {
-  background: #E5E7EB;
+  background: #f0f0f0;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--cartoon-shadow-hover);
+}
+
+.btn-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
 }
 
 .container {

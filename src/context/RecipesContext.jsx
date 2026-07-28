@@ -29,7 +29,7 @@ export function RecipesProvider({ children }) {
     } catch (loadError) {
       setRecipes(localRecipes);
       setSource('local');
-      setError(loadError instanceof Error ? loadError : new Error('Failed to load recipes'));
+      setError(loadError instanceof Error ? new Error('Oops! The chef dropped the ingredients (Server Error). Using backup pantry instead!') : new Error('Oops! The chef dropped the ingredients (Server Error). Using backup pantry instead!'));
       return localRecipes;
     } finally {
       setLoading(false);

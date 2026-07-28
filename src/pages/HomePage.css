@@ -656,76 +656,116 @@
 }
 
 /* =========================================
-   ANIME / KAWAII HOME PAGE OVERRIDES
+   CARTOON / NEO-BRUTALISM HOME PAGE OVERRIDES
    ========================================= */
 .anime-theme .hero-section {
-  background: linear-gradient(135deg, var(--anime-primary) 0%, var(--anime-secondary) 100%);
-  box-shadow: 0 18px 44px rgba(255, 141, 161, 0.2);
+  background: var(--cartoon-bg);
+  border: 4px solid var(--cartoon-border);
+  box-shadow: 8px 8px 0px var(--cartoon-border);
 }
 .anime-theme .hero-title {
-  font-family: var(--anime-font);
+  font-family: var(--cartoon-font);
+  color: var(--cartoon-text-main);
+  text-transform: uppercase;
 }
 .anime-theme .hero-subtitle {
-  color: #FFFFFF;
+  color: var(--cartoon-text-muted);
+  font-weight: 800;
 }
 .anime-theme .search-bar-pill {
-  box-shadow: 0 12px 24px rgba(255, 141, 161, 0.2);
+  border: 4px solid var(--cartoon-border);
+  box-shadow: 6px 6px 0px var(--cartoon-border);
+}
+.anime-theme .search-bar-pill input {
+  font-family: var(--cartoon-font);
+  font-weight: 800;
 }
 .anime-theme .search-btn-yellow {
-  background: var(--anime-accent);
-  color: var(--anime-text-main);
-  box-shadow: 0 8px 16px rgba(255, 209, 102, 0.4);
+  background: var(--cartoon-secondary);
+  color: var(--cartoon-text-main);
+  border: 3px solid var(--cartoon-border);
+  box-shadow: 4px 4px 0px var(--cartoon-border);
+  text-transform: uppercase;
 }
 .anime-theme .suggested-tag-dark {
-  background: rgba(255, 255, 255, 0.3);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: var(--cartoon-card-bg);
+  color: var(--cartoon-text-main);
+  border: 3px solid var(--cartoon-border);
+  font-weight: 800;
+  box-shadow: 4px 4px 0px var(--cartoon-border);
+}
+.anime-theme .suggested-tag-dark:hover {
+  background: var(--cartoon-primary);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--cartoon-border);
 }
 .anime-theme .promo-card {
-  box-shadow: 0 18px 40px rgba(255, 141, 161, 0.15);
-  background-color: var(--anime-secondary);
+  border: 4px solid var(--cartoon-border);
+  box-shadow: 8px 8px 0px var(--cartoon-border);
+  background-color: var(--cartoon-accent);
+}
+.anime-theme .promo-card h2, .anime-theme .promo-card p {
+  color: #fff;
+  text-shadow: 2px 2px 0px #000;
 }
 .anime-theme .promo-tag {
-  color: var(--anime-primary);
+  background: var(--cartoon-primary);
+  border: 3px solid var(--cartoon-border);
+  color: var(--cartoon-text-main);
+  box-shadow: 4px 4px 0px var(--cartoon-border);
 }
 .anime-theme .promo-action-btn {
-  background: var(--anime-accent);
+  background: var(--cartoon-primary);
+  border: 3px solid var(--cartoon-border);
+  box-shadow: 4px 4px 0px var(--cartoon-border);
 }
 .anime-theme .category-item {
-  background: var(--anime-glass);
-  border: 1px solid var(--anime-glass-border);
-  box-shadow: 0 10px 20px rgba(255, 141, 161, 0.08);
+  background: var(--cartoon-card-bg);
+  border: 4px solid var(--cartoon-border);
+  box-shadow: 6px 6px 0px var(--cartoon-border);
+}
+.anime-theme .category-item:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px var(--cartoon-border);
+  background: var(--cartoon-primary);
 }
 .anime-theme .category-icon {
-  box-shadow: 0 8px 16px rgba(255, 141, 161, 0.12);
+  border: 3px solid var(--cartoon-border);
+  box-shadow: none;
 }
-.anime-theme .bg-orange-light { background-color: #FFE5D9; }
-.anime-theme .bg-blue-light { background-color: #D8E2DC; }
-.anime-theme .bg-yellow-light { background-color: #FFF1E6; }
-.anime-theme .bg-green-light { background-color: #E8E8E4; }
-.anime-theme .bg-red-light { background-color: #FCD5CE; }
+.anime-theme .bg-orange-light { background-color: var(--cartoon-primary); }
+.anime-theme .bg-blue-light { background-color: var(--cartoon-accent); }
+.anime-theme .bg-yellow-light { background-color: var(--cartoon-secondary); }
+.anime-theme .bg-green-light { background-color: #4ade80; }
+.anime-theme .bg-red-light { background-color: #f87171; }
 
 .anime-theme .recipe-card-modern {
-  background: var(--anime-card-bg);
-  border: 1px solid rgba(255, 141, 161, 0.1);
-  box-shadow: 0 10px 24px rgba(255, 141, 161, 0.08);
-  border-radius: 24px;
+  background: var(--cartoon-card-bg);
+  border: 4px solid var(--cartoon-border);
+  box-shadow: 8px 8px 0px var(--cartoon-border);
+  border-radius: 16px;
 }
 .anime-theme .recipe-card-modern:hover {
-  box-shadow: 0 16px 32px rgba(255, 141, 161, 0.16);
-  border-color: rgba(255, 141, 161, 0.3);
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0px var(--cartoon-border);
 }
 .anime-theme .heart-btn {
-  color: var(--anime-primary);
+  background: var(--cartoon-card-bg);
+  border: 3px solid var(--cartoon-border);
+  color: var(--cartoon-secondary);
+  box-shadow: 4px 4px 0px var(--cartoon-border);
 }
 .anime-theme .tag-yellow {
-  background: var(--anime-accent);
+  background: var(--cartoon-primary);
+  border: 2px solid var(--cartoon-border);
 }
 .anime-theme .tag-dark {
-  background: rgba(255, 255, 255, 0.7);
-  color: var(--anime-text-main);
+  background: var(--cartoon-card-bg);
+  color: var(--cartoon-text-main);
+  border: 2px solid var(--cartoon-border);
 }
 .anime-theme .recipe-title {
-  color: var(--anime-text-main);
-  font-family: var(--anime-font);
+  color: var(--cartoon-text-main);
+  font-family: var(--cartoon-font);
+  font-weight: 900;
 }

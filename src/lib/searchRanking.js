@@ -37,8 +37,8 @@ function uniqueValues(values) {
 }
 
 function splitQuery(query) {
-  return query
-    .split(',')
+  const parts = query.includes(',') ? query.split(',') : query.split(' ');
+  return parts
     .map((part) => part.trim())
     .filter(Boolean);
 }

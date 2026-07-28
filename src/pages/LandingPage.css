@@ -2,10 +2,6 @@
 .landing-container.toon-world {
   position: relative;
   overflow: hidden;
-  background-color: #FAFBFC;
-  /* Subtle comic-book dot pattern to enhance the toon aesthetic */
-  background-image: radial-gradient(#E5E7EB 2px, transparent 2px);
-  background-size: 24px 24px;
 }
 
 /* Floating Cartoon Elements */
@@ -92,14 +88,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #FFFBEB;
-  border: 3px solid #1C1917;
-  box-shadow: 4px 4px 0px #1C1917;
+  background: var(--cartoon-card-bg);
+  border: 4px solid var(--cartoon-border);
+  box-shadow: 8px 8px 0px var(--cartoon-border);
   padding: 8px 18px;
   border-radius: 999px;
   font-weight: 800;
   font-size: 0.88rem;
-  color: #1C1917;
+  color: var(--cartoon-border);
 }
 
 .toon-yellow { color: #D97706; }
@@ -109,7 +105,7 @@
   font-size: 3.5rem;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: #1C1917;
+  color: var(--cartoon-border);
   font-weight: 900;
   text-align: left;
   text-shadow: 3px 3px 0px rgba(255, 204, 0, 0.4);
@@ -117,7 +113,7 @@
 }
 
 .toon-gradient {
-  background: linear-gradient(135deg, #FFCC00 0%, #FF9F1C 100%);
+  background: linear-gradient(135deg, var(--cartoon-primary) 0%, #FF9F1C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -125,7 +121,7 @@
 
 .landing-subtitle.toon-subtitle {
   font-size: 1.15rem;
-  color: #4B5563;
+  color: var(--cartoon-text-muted);
   max-width: 620px;
   margin: 0;
   font-weight: 600;
@@ -134,11 +130,11 @@
 
 /* Cartoon Buttons */
 .toon-btn-primary {
-  background: #FFCC00 !important;
-  color: #1C1917 !important;
+  background: var(--cartoon-primary) !important;
+  color: var(--cartoon-border) !important;
   font-weight: 800 !important;
-  border: 3px solid #1C1917 !important;
-  box-shadow: 4px 4px 0px #1C1917 !important;
+  border: 4px solid var(--cartoon-border) !important;
+  box-shadow: 8px 8px 0px var(--cartoon-border) !important;
   border-radius: 999px !important;
   transition: all 0.2s ease !important;
   padding: 14px 28px !important;
@@ -147,15 +143,15 @@
 
 .toon-btn-primary:hover {
   background: #FF9F1C !important;
-  box-shadow: 6px 6px 0px #1C1917 !important;
+  box-shadow: 6px 6px 0px var(--cartoon-border) !important;
 }
 
 .toon-btn-secondary {
   background: #FFFFFF !important;
-  color: #1C1917 !important;
+  color: var(--cartoon-border) !important;
   font-weight: 800 !important;
-  border: 3px solid #1C1917 !important;
-  box-shadow: 4px 4px 0px #1C1917 !important;
+  border: 4px solid var(--cartoon-border) !important;
+  box-shadow: 8px 8px 0px var(--cartoon-border) !important;
   border-radius: 999px !important;
   transition: all 0.2s ease !important;
   padding: 14px 28px !important;
@@ -164,14 +160,14 @@
 
 .toon-btn-secondary:hover {
   background: #F3F4F6 !important;
-  box-shadow: 6px 6px 0px #1C1917 !important;
+  box-shadow: 6px 6px 0px var(--cartoon-border) !important;
 }
 
 /* Cartoon Box Container with Generous Breathing Room */
 .toon-box {
   background: #FFFFFF;
-  border: 3px solid #1C1917 !important;
-  box-shadow: 7px 7px 0px #1C1917 !important;
+  border: 4px solid var(--cartoon-border) !important;
+  box-shadow: 8px 8px 0px var(--cartoon-border) !important;
   border-radius: 28px !important;
   position: relative;
   box-sizing: border-border-box;
@@ -190,8 +186,8 @@
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   padding: 5px 12px;
-  border: 2px solid #1C1917;
-  box-shadow: 3px 3px 0px #1C1917;
+  border: 2px solid var(--cartoon-border);
+  box-shadow: 3px 3px 0px var(--cartoon-border);
   border-radius: 999px;
   z-index: 15;
   white-space: nowrap;
@@ -212,7 +208,7 @@
   justify-content: center;
   position: relative;
   overflow: hidden;
-  background: #FFFBEB;
+  background: var(--cartoon-card-bg);
 }
 
 .magic-pot-interactive {
@@ -225,7 +221,7 @@
 .magic-pot-title {
   font-size: 1.25rem;
   font-weight: 900;
-  color: #1C1917;
+  color: var(--cartoon-border);
   margin-bottom: 24px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -241,8 +237,8 @@
 
 .ingredient-toss-btn {
   background: #FFFFFF;
-  border: 2.5px solid #1C1917;
-  box-shadow: 3px 3px 0px #1C1917;
+  border: 2.5px solid var(--cartoon-border);
+  box-shadow: 3px 3px 0px var(--cartoon-border);
   font-weight: 800;
   padding: 8px 16px;
   border-radius: 999px;
@@ -251,7 +247,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.95rem;
-  color: #1C1917;
+  color: var(--cartoon-border);
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
@@ -279,14 +275,14 @@
   color: white;
   font-size: 1.1rem;
   font-weight: 900;
-  border: 2.5px solid #1C1917;
+  border: 2.5px solid var(--cartoon-border);
   border-radius: 50%;
   width: 36px;
   height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 2px 2px 0px #1C1917;
+  box-shadow: 2px 2px 0px var(--cartoon-border);
 }
 
 .pot-fire {
@@ -308,10 +304,10 @@
   align-items: center;
   text-align: center;
   background: #FFFFFF;
-  border: 3px solid #1C1917;
+  border: 3px solid var(--cartoon-border);
   border-radius: 20px;
   padding: 32px 24px;
-  box-shadow: 6px 6px 0px #1C1917;
+  box-shadow: 6px 6px 0px var(--cartoon-border);
   width: 90%;
   max-width: 320px;
 }
@@ -319,7 +315,7 @@
 .result-title {
   font-size: 1.4rem;
   font-weight: 900;
-  color: #1C1917;
+  color: var(--cartoon-border);
   margin: 12px 0;
   line-height: 1.2;
 }
@@ -327,7 +323,7 @@
 .result-emojis {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #4B5563;
+  color: var(--cartoon-text-muted);
   margin-bottom: 24px;
 }
 
@@ -340,7 +336,6 @@
 /* Episodes Features Section */
 .features-scroll-wrapper.toon-episodes {
   padding: 100px 0;
-  background-color: #FAFBFC;
 }
 
 .toon-eyebrow {
@@ -353,7 +348,7 @@
 .toon-heading {
   font-size: 2.2rem;
   font-weight: 900;
-  color: #1C1917;
+  color: var(--cartoon-border);
   margin-top: 6px;
 }
 
@@ -367,33 +362,33 @@
 }
 
 .feature-number-badge.toon-badge-yellow {
-  background: #FFCC00;
-  color: #1C1917;
-  border: 3px solid #1C1917;
-  box-shadow: 4px 4px 0px #1C1917;
+  background: var(--cartoon-primary);
+  color: var(--cartoon-border);
+  border: 4px solid var(--cartoon-border);
+  box-shadow: 8px 8px 0px var(--cartoon-border);
   font-weight: 900;
 }
 
 .feature-number-badge.toon-badge-orange {
   background: #FF9F1C;
-  color: #1C1917;
-  border: 3px solid #1C1917;
-  box-shadow: 4px 4px 0px #1C1917;
+  color: var(--cartoon-border);
+  border: 4px solid var(--cartoon-border);
+  box-shadow: 8px 8px 0px var(--cartoon-border);
   font-weight: 900;
 }
 
 .feature-number-badge.toon-badge-red {
   background: #FF4D6D;
   color: #FFFFFF;
-  border: 3px solid #1C1917;
-  box-shadow: 4px 4px 0px #1C1917;
+  border: 4px solid var(--cartoon-border);
+  box-shadow: 8px 8px 0px var(--cartoon-border);
   font-weight: 900;
 }
 
 .toon-row-title {
   font-size: 2.1rem;
   font-weight: 900;
-  color: #1C1917;
+  color: var(--cartoon-border);
   line-height: 1.25;
   margin-bottom: 16px;
   word-wrap: break-word;
@@ -401,7 +396,7 @@
 
 .feature-split-desc {
   font-size: 1.05rem;
-  color: #4B5563;
+  color: var(--cartoon-text-muted);
   line-height: 1.7;
   margin-bottom: 24px;
 }
@@ -418,16 +413,16 @@
 
 .ingredient-pill.toon-pill {
   background: #FFFFFF;
-  border: 2px solid #1C1917;
-  box-shadow: 3px 3px 0px #1C1917;
+  border: 2px solid var(--cartoon-border);
+  box-shadow: 3px 3px 0px var(--cartoon-border);
   font-weight: 800;
   font-size: 0.88rem;
   padding: 6px 14px;
 }
 
 .toon-inner-box {
-  border: 2.5px solid #1C1917 !important;
-  box-shadow: 4px 4px 0px #1C1917 !important;
+  border: 2.5px solid var(--cartoon-border) !important;
+  box-shadow: 4px 4px 0px var(--cartoon-border) !important;
   border-radius: 18px !important;
   padding: 18px !important;
   box-sizing: border-box;
@@ -450,18 +445,18 @@
 }
 
 .toon-input {
-  border: 2.5px solid #1C1917 !important;
-  box-shadow: 4px 4px 0px #1C1917 !important;
+  border: 2.5px solid var(--cartoon-border) !important;
+  box-shadow: 4px 4px 0px var(--cartoon-border) !important;
   padding: 10px 16px !important;
   font-size: 0.9rem !important;
   margin-bottom: 16px !important;
 }
 
 .toon-badge-match {
-  background: #FFCC00 !important;
-  color: #1C1917 !important;
-  border: 2px solid #1C1917 !important;
-  box-shadow: 2px 2px 0px #1C1917 !important;
+  background: var(--cartoon-primary) !important;
+  color: var(--cartoon-border) !important;
+  border: 2px solid var(--cartoon-border) !important;
+  box-shadow: 2px 2px 0px var(--cartoon-border) !important;
   font-weight: 900 !important;
   font-size: 0.7rem !important;
 }
@@ -481,17 +476,17 @@
 .toon-timer-num {
   font-size: 2.6rem !important;
   font-weight: 900 !important;
-  color: #1C1917 !important;
+  color: var(--cartoon-border) !important;
   margin: 8px 0 14px !important;
 }
 
 .toon-progress {
-  border: 2px solid #1C1917 !important;
+  border: 2px solid var(--cartoon-border) !important;
   height: 10px !important;
 }
 
 .toon-fill {
-  background: #FFCC00 !important;
+  background: var(--cartoon-primary) !important;
 }
 
 .feature-stats-row {
@@ -501,8 +496,8 @@
 }
 
 .toon-stat {
-  border: 2.5px solid #1C1917 !important;
-  box-shadow: 3.5px 3.5px 0px #1C1917 !important;
+  border: 2.5px solid var(--cartoon-border) !important;
+  box-shadow: 3.5px 3.5px 0px var(--cartoon-border) !important;
   padding: 12px 18px !important;
   flex: 1;
   min-width: 100px;
@@ -511,19 +506,19 @@
 .toon-stat-num {
   font-size: 1.4rem !important;
   font-weight: 900 !important;
-  color: #1C1917 !important;
+  color: var(--cartoon-border) !important;
 }
 
 .toon-tag-yellow {
-  background: #FFCC00 !important;
-  color: #1C1917 !important;
-  border: 1.5px solid #1C1917 !important;
+  background: var(--cartoon-primary) !important;
+  color: var(--cartoon-border) !important;
+  border: 1.5px solid var(--cartoon-border) !important;
   font-weight: 800 !important;
   font-size: 0.72rem !important;
 }
 
 .toon-tag-dark {
-  background: #1C1917 !important;
+  background: var(--cartoon-border) !important;
   color: #FFFFFF !important;
   font-weight: 800 !important;
   font-size: 0.72rem !important;
@@ -531,13 +526,13 @@
 
 /* Cartoon CTA Grand Finale */
 .landing-cta.toon-cta {
-  background: #1C1917;
+  background: var(--cartoon-border);
   padding: 100px 0;
 }
 
 .toon-cta-box {
-  background: #FFCC00;
-  color: #1C1917;
+  background: var(--cartoon-primary);
+  color: var(--cartoon-border);
   border: 3.5px solid #FFFFFF;
   box-shadow: 8px 8px 0px #FFFFFF;
   border-radius: 32px;
@@ -548,7 +543,7 @@
 }
 
 .toon-cta-box h2 {
-  color: #1C1917;
+  color: var(--cartoon-border);
   font-size: 2.4rem;
   font-weight: 900;
   line-height: 1.25;
@@ -556,7 +551,7 @@
 }
 
 .toon-cta-box p {
-  color: #1C1917;
+  color: var(--cartoon-border);
   font-weight: 700;
   font-size: 1.15rem;
 }
@@ -588,7 +583,7 @@
 }
 
 .heading-sparkle {
-  color: #FFCC00;
+  color: var(--cartoon-primary);
   font-size: 1.8rem;
   font-weight: bold;
 }
@@ -606,20 +601,20 @@
   position: absolute;
   top: -15px;
   left: -20px;
-  background: #FFCC00;
-  border: 2px solid #4A362B;
+  background: var(--cartoon-primary);
+  border: 2px solid var(--cartoon-border);
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 0.8rem;
   font-weight: 900;
-  color: #4A362B;
-  box-shadow: 2px 2px 0px #4A362B;
+  color: var(--cartoon-border);
+  box-shadow: 2px 2px 0px var(--cartoon-border);
   transform: rotate(-5deg);
   z-index: 10;
 }
 
 .comic-title {
-  color: #4A362B !important;
+  color: var(--cartoon-border) !important;
   font-size: 2.5rem !important;
   line-height: 1.2 !important;
   font-weight: 900 !important;
@@ -632,7 +627,7 @@
   gap: 12px;
   margin-bottom: 12px;
   font-size: 1.05rem;
-  color: #4A362B;
+  color: var(--cartoon-border);
 }
 
 .lightning-icon {
@@ -652,7 +647,7 @@
   display: flex;
   align-items: center;
   background: #FFFFFF;
-  border: 2px solid #4A362B;
+  border: 2px solid var(--cartoon-border);
   border-radius: 999px;
   padding: 4px 12px;
   gap: 12px;
@@ -662,7 +657,7 @@
 .comic-pill {
   font-size: 0.95rem;
   font-weight: 800;
-  color: #4A362B;
+  color: var(--cartoon-border);
 }
 
 .comic-pill:not(:last-child) {
@@ -672,22 +667,22 @@
 
 .match-pill {
   background: #FFFFFF;
-  border: 2px solid #4A362B;
+  border: 2px solid var(--cartoon-border);
   border-radius: 999px;
   padding: 8px 16px;
   font-weight: 900;
-  color: #4A362B;
+  color: var(--cartoon-border);
   box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
 }
 
 /* Right Side Comic Card */
 .comic-card-wrapper {
-  background: #FFFBEB; /* Soft cream background */
-  border: 4px solid #4A362B;
+  background: var(--cartoon-card-bg); /* Soft cream background */
+  border: 4px solid var(--cartoon-border);
   border-radius: 24px;
   padding: 40px 32px 32px;
   position: relative;
-  box-shadow: 8px 8px 0px #4A362B;
+  box-shadow: 8px 8px 0px var(--cartoon-border);
   max-width: 480px;
   margin: 0 auto;
 }
@@ -698,7 +693,7 @@
   right: -20px;
   font-size: 4rem;
   transform: rotate(15deg);
-  filter: drop-shadow(3px 3px 0px #4A362B);
+  filter: drop-shadow(3px 3px 0px var(--cartoon-border));
 }
 
 .comic-badges-stack {
@@ -715,7 +710,7 @@
   font-weight: 900;
   font-size: 0.9rem;
   padding: 8px 16px;
-  border: 3px solid #4A362B;
+  border: 3px solid var(--cartoon-border);
   border-radius: 999px;
   color: #FFFFFF;
 }
@@ -724,17 +719,17 @@
   background: #FF4D6D;
   z-index: 2;
   transform: rotate(-3deg);
-  box-shadow: 3px 3px 0px #4A362B;
+  box-shadow: 3px 3px 0px var(--cartoon-border);
 }
 
 .comic-badge.yellow {
-  background: #FFCC00;
-  color: #4A362B;
+  background: var(--cartoon-primary);
+  color: var(--cartoon-border);
   z-index: 1;
   margin-top: -6px;
   margin-left: 10px;
   transform: rotate(2deg);
-  box-shadow: 3px 3px 0px #4A362B;
+  box-shadow: 3px 3px 0px var(--cartoon-border);
 }
 
 .comic-search-box {
@@ -742,7 +737,7 @@
   align-items: center;
   justify-content: space-between;
   background: #FFFFFF;
-  border: 3px solid #4A362B;
+  border: 3px solid var(--cartoon-border);
   border-radius: 999px;
   padding: 12px 20px;
   margin-bottom: 20px;
@@ -756,19 +751,19 @@
 }
 
 .comic-search-icon {
-  color: #FFCC00;
+  color: var(--cartoon-primary);
   stroke-width: 3;
 }
 
 .placeholder-text {
-  color: #9CA3AF;
+  color: var(--cartoon-text-muted);
   font-weight: 700;
   font-size: 1.05rem;
 }
 
 .comic-clear-btn {
   background: #E5E7EB;
-  color: #9CA3AF;
+  color: var(--cartoon-text-muted);
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -785,7 +780,7 @@
   align-items: center;
   gap: 16px;
   background: #FFFFFF;
-  border: 3px solid #4A362B;
+  border: 3px solid var(--cartoon-border);
   border-radius: 16px;
   padding: 16px;
 }
@@ -796,12 +791,12 @@
   border-radius: 12px;
   background-size: cover;
   background-position: center;
-  border: 2px solid #4A362B;
+  border: 2px solid var(--cartoon-border);
   flex-shrink: 0;
 }
 
 .comic-result-info h4 {
-  color: #4A362B;
+  color: var(--cartoon-border);
   font-size: 1.15rem;
   font-weight: 900;
   margin-bottom: 6px;
@@ -817,7 +812,7 @@
 
 .comic-sparkle {
   position: absolute;
-  color: #FFCC00;
+  color: var(--cartoon-primary);
   font-size: 1.2rem;
   animation: pulseStar 2s infinite;
 }

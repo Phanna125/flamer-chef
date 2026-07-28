@@ -74,6 +74,44 @@ const FilterSidebar = ({ onFilterChange }) => {
           Pescatarian
         </label>
       </div>
+
+      <div className="filter-section">
+        <h4 className="text-primary">Max Cook Time</h4>
+        <label className="filter-label">
+          <input 
+            type="checkbox" 
+            checked={filters.maxTime?.includes(30)}
+            onChange={() => {
+              setFilters(prev => {
+                const current = prev.maxTime || [];
+                const next = current.includes(30) ? current.filter(t => t !== 30) : [...current, 30];
+                const updated = { ...prev, maxTime: next };
+                onFilterChange(updated);
+                return updated;
+              });
+            }}
+          />
+          <span className="checkbox-custom"></span>
+          Under 30 mins
+        </label>
+        <label className="filter-label">
+          <input 
+            type="checkbox" 
+            checked={filters.maxTime?.includes(60)}
+            onChange={() => {
+              setFilters(prev => {
+                const current = prev.maxTime || [];
+                const next = current.includes(60) ? current.filter(t => t !== 60) : [...current, 60];
+                const updated = { ...prev, maxTime: next };
+                onFilterChange(updated);
+                return updated;
+              });
+            }}
+          />
+          <span className="checkbox-custom"></span>
+          Under 60 mins
+        </label>
+      </div>
     </aside>
   );
 };

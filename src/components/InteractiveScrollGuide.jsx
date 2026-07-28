@@ -6,12 +6,15 @@ import { ArrowUp, ChevronDown } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import './InteractiveScrollGuide.css';
 
-export default function InteractiveScrollGuide({ targetSelector }) {
+export default function InteractiveScrollGuide({ targetSelector, position = 'right' }) {
   const mountRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [speechText, setSpeechText] = useState("Hey friend! I'm Chef Burger 👋");
+  const [speech, setSpeech] = useState({ 
+    left: "Hey! I'm Chef Burger! 👋", 
+    right: "And I'm better than him! 🍔" 
+  });
 
   // Track window scroll progress for friendly contextual messages
   useEffect(() => {
@@ -21,13 +24,13 @@ export default function InteractiveScrollGuide({ targetSelector }) {
       setScrollProgress(progress);
 
       if (progress < 0.2) {
-        setSpeechText("Hey friend! I'm Chef Burger 👋");
+        setSpeech({ left: "Hey! I'm Chef Burger! 👋", right: "And I'm better than him! 🍔" });
       } else if (progress < 0.55) {
-        setSpeechText("Got ingredients? Let's turn them into magic! 🍳");
+        setSpeech({ left: "Toss ingredients in the pot! 🍳", right: "Don't toss me in there!! 😱" });
       } else if (progress < 0.8) {
-        setSpeechText("Cooking is super easy with timers! ⏱️");
+        setSpeech({ left: "Cooking is an art form! 👨‍🍳", right: "You're literally fast food! 🍟" });
       } else {
-        setSpeechText("You're awesome! Ready to cook something tasty? 😋");
+        setSpeech({ left: "You're ready! Let's explore! 🚀", right: "Finally, my legs are tired! 🏃‍♂️" });
       }
     };
 
@@ -71,6 +74,9 @@ export default function InteractiveScrollGuide({ targetSelector }) {
         burgerMesh.position.x = -center.x * scale;
         burgerMesh.position.y = -center.y * scale;
         burgerMesh.position.z = -center.z * scale;
+
+        // Slight rotation to face the center
+        burgerMesh.rotation.y = position === 'left' ? 0.3 : -0.3;
 
         scene.add(burgerMesh);
       },
@@ -141,9 +147,10 @@ export default function InteractiveScrollGuide({ targetSelector }) {
 
       if (burgerMesh) {
         const scrollFactor = window.scrollY * 0.004;
-        burgerMesh.rotation.y = scrollFactor + mouseX * 0.25;
-        burgerMesh.rotation.x = Math.sin(scrollFactor) * 0.2 + mouseY * 0.25;
-        burgerMesh.position.y = Math.sin(Date.now() * 0.004) * 0.15;
+        
+        burgerMesh.rotation.y = scrollFactor + mouseX * 0.25 + (position === 'left' ? 0.3 : -0.3);
+        burgerMesh.rotation.x = Math.sin(scrollFactor + (position === 'right' ? 0.5 : 0)) * 0.2 + mouseY * 0.25;
+        burgerMesh.position.y = Math.sin(Date.now() * (position === 'left' ? 0.004 : 0.0035)) * 0.15;
       }
       particles.rotation.y -= 0.006;
 
@@ -168,11 +175,10 @@ export default function InteractiveScrollGuide({ targetSelector }) {
     setIsClicked(true);
     setTimeout(() => setIsClicked(false), 600);
 
-    // Friendly heart & star explosion!
     confetti({
       particleCount: 50,
       spread: 80,
-      origin: { x: 0.9, y: 0.85 },
+      origin: { x: position === 'right' ? 0.9 : 0.1, y: 0.85 },
       colors: ['#FFCC00', '#FF9F1C', '#FF4D6D', '#22C55E', '#3B82F6']
     });
 
@@ -185,7 +191,7 @@ export default function InteractiveScrollGuide({ targetSelector }) {
 
   return (
     <motion.div 
-      className="playful-3d-scroll-guide floating-mascot friendly-mode"
+      className={`playful-3d-scroll-guide floating-mascot friendly-mode pos-${position}`}
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ 
         opacity: 1, 
@@ -200,14 +206,14 @@ export default function InteractiveScrollGuide({ targetSelector }) {
       <div className="speech-bubble-wrapper">
         <AnimatePresence mode="wait">
           <motion.div 
-            key={speechText}
-            className="friendly-speech-bubble"
+            key={position === 'left' ? speech.left : speech.right}
+            className={`friendly-speech-bubble ${position}-bubble`}
             initial={{ opacity: 0, y: 8, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.9 }}
             transition={{ duration: 0.3 }}
           >
-            <span>{isHovered ? "Click to jump down! ❤️" : speechText}</span>
+            <span>{isHovered ? (position === 'left' ? "Click to jump down!" : "Ready! ❤️") : (position === 'left' ? speech.left : speech.right)}</span>
             <div className="bubble-tail"></div>
           </motion.div>
         </AnimatePresence>

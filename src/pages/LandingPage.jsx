@@ -16,8 +16,43 @@ export default function LandingPage() {
     { id: 'garlic', emoji: '🧄', label: 'Garlic' }
   ];
 
+  const playPop = () => {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.05);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.1);
+    } catch (e) {}
+  };
+
+  const playDing = () => {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime); // A5
+      osc.frequency.exponentialRampToValueAtTime(1760, ctx.currentTime + 0.1); // A6
+      gain.gain.setValueAtTime(0.5, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.3);
+    } catch (e) {}
+  };
+
   const handleAddIngredient = (id) => {
     if (!ingredientsInPot.includes(id)) {
+      playPop();
       const newIngredients = [...ingredientsInPot, id];
       setIngredientsInPot(newIngredients);
       
@@ -26,6 +61,7 @@ export default function LandingPage() {
         setTimeout(() => {
           setIsCooking(false);
           setRecipeMatched(true);
+          playDing();
         }, 1500);
       }
     }
@@ -118,12 +154,12 @@ export default function LandingPage() {
 
             <motion.div variants={itemVariants} className="landing-actions">
               <motion.div {...cartoonSpring}>
-                <Link to="/home" className="btn-primary-large toon-btn-primary">
+                <Link to="/home" className="btn-primary-large toon-btn-primary" onClick={playPop}>
                   Start The Show! 🍿 <ArrowRight size={20} />
                 </Link>
               </motion.div>
               <motion.div {...cartoonSpring}>
-                <Link to="/search" className="btn-secondary-large toon-btn-secondary">
+                <Link to="/search" className="btn-secondary-large toon-btn-secondary" onClick={playPop}>
                   <Search size={20} /> Search Recipes 🔍
                 </Link>
               </motion.div>
@@ -132,6 +168,7 @@ export default function LandingPage() {
 
           <motion.div 
             className="hero-lottie-wrapper toon-card-wrapper"
+            style={{ position: 'relative' }}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
@@ -187,7 +224,10 @@ export default function LandingPage() {
                   <div className="result-emojis">🥩 + 🥦 + 🧄 = 🤤</div>
                   <motion.button 
                     className="btn-primary toon-btn-primary cook-another-btn"
-                    onClick={resetMagicPot}
+                    onClick={() => {
+                      playPop();
+                      resetMagicPot();
+                    }}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
@@ -199,8 +239,9 @@ export default function LandingPage() {
           </motion.div>
         </div>
 
-        {/* Playful 3D Interactive Scroll Guide Mascot */}
-        <InteractiveScrollGuide targetSelector=".features-scroll-wrapper" />
+        {/* Playful 3D Interactive Scroll Guide Mascots */}
+        <InteractiveScrollGuide targetSelector=".features-scroll-wrapper" position="left" />
+        <InteractiveScrollGuide targetSelector=".features-scroll-wrapper" position="right" />
       </section>
 
       {/* Cartoon Episodes Feature Section */}
@@ -345,7 +386,7 @@ export default function LandingPage() {
 
               <div className="action-button-group mt-6">
                 <motion.div {...cartoonSpring}>
-                  <Link to="/home" className="btn-primary toon-btn-primary">Try Cooking Mode! 🍳</Link>
+                  <Link to="/home" className="btn-primary toon-btn-primary" onClick={playPop}>Try Cooking Mode! 🍳</Link>
                 </motion.div>
               </div>
             </div>
@@ -458,7 +499,7 @@ export default function LandingPage() {
           <h2>Ready to Star in Your Own Cooking Show? 🌟</h2>
           <p>Join Flamer & Chef today and cook delicious, fun meals every single day!</p>
           <motion.div {...cartoonSpring}>
-            <Link to="/home" className="btn-primary-large toon-btn-primary mt-4">
+            <Link to="/home" className="btn-primary-large toon-btn-primary mt-4" onClick={playPop}>
               Enter The Kitchen! 🍿
             </Link>
           </motion.div>

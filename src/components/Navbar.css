@@ -132,44 +132,62 @@
 }
 
 /* =========================================
-   ANIME / KAWAII NAVBAR OVERRIDES
+   CARTOON / NEO-BRUTALISM NAVBAR OVERRIDES
    ========================================= */
 .anime-nav .floating-pill-nav {
-  background: var(--anime-glass);
-  border: 1px solid var(--anime-glass-border);
-  box-shadow: 0 16px 40px rgba(255, 141, 161, 0.15), 0 4px 12px rgba(255, 141, 161, 0.08);
-  font-family: var(--anime-font);
+  background: var(--cartoon-card-bg);
+  border: 3px solid var(--cartoon-border);
+  box-shadow: var(--cartoon-shadow);
+  font-family: var(--cartoon-font);
+  border-radius: 12px;
+}
+
+.anime-nav .floating-pill-nav:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--cartoon-shadow-hover);
 }
 
 .anime-nav .logo-brand {
-  font-family: var(--anime-font);
-  color: var(--anime-text-main);
+  font-family: var(--cartoon-font);
+  color: var(--cartoon-text-main);
   font-weight: 900;
+  text-transform: uppercase;
 }
 
 .anime-nav .logo-icon-glow {
-  background: linear-gradient(135deg, var(--anime-primary) 0%, var(--anime-accent) 100%);
-  box-shadow: 0 4px 12px rgba(255, 141, 161, 0.4);
+  background: var(--cartoon-primary);
+  border: 3px solid var(--cartoon-border);
+  box-shadow: none;
 }
 
 .anime-nav .logo-chef-icon {
-  color: #FFFFFF;
+  color: var(--cartoon-text-main);
 }
 
 .anime-nav .floating-dock {
-  background: rgba(255, 255, 255, 0.4);
+  background: var(--cartoon-bg);
+  border: 3px solid var(--cartoon-border);
+  border-radius: 8px;
 }
 
 .anime-nav .dock-item {
-  color: var(--anime-text-muted);
+  color: var(--cartoon-text-muted);
+  font-weight: 900;
+  text-transform: uppercase;
 }
 
 .anime-nav .dock-item:hover,
 .anime-nav .dock-item.active {
-  color: var(--anime-primary);
+  color: var(--cartoon-text-main);
 }
 
 .anime-nav .active-indicator-pill {
-  background: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(255, 141, 161, 0.2);
+  background: var(--cartoon-primary);
+  border: 3px solid var(--cartoon-border);
+  border-radius: 6px;
+  box-shadow: none;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
 }

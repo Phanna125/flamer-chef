@@ -1,8 +1,6 @@
 .playful-3d-scroll-guide.floating-mascot.friendly-mode {
   position: fixed;
   bottom: 24px;
-  right: 28px;
-  left: auto;
   transform: none;
   display: flex;
   flex-direction: column;
@@ -11,6 +9,18 @@
   cursor: pointer;
   z-index: 990;
   user-select: none;
+}
+
+.playful-3d-scroll-guide.floating-mascot.friendly-mode.pos-right {
+  right: 28px;
+  left: auto;
+}
+
+.playful-3d-scroll-guide.floating-mascot.friendly-mode.pos-left {
+  left: 28px;
+  right: auto;
+  top: 120px;
+  bottom: auto;
 }
 
 .speech-bubble-wrapper {
@@ -135,9 +145,15 @@
 }
 
 @media (max-width: 640px) {
-  .playful-3d-scroll-guide.floating-mascot.friendly-mode {
+  .playful-3d-scroll-guide.floating-mascot.friendly-mode.pos-right {
     bottom: 85px;
     right: 16px;
+  }
+  
+  .playful-3d-scroll-guide.floating-mascot.friendly-mode.pos-left {
+    top: 90px;
+    bottom: auto;
+    left: 16px;
   }
   
   .three-canvas-container {

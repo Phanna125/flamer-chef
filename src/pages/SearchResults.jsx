@@ -13,13 +13,23 @@ export default function SearchResults() {
   const { recipes } = useRecipes();
   const searchIngredients = useMemo(() => getDisplaySearchTerms(q), [q]);
 
+  const categoryParam = searchParams.get('category');
+  
   const [activeFilters, setActiveFilters] = useState({
     difficulty: [],
-    dietary: []
+    dietary: [],
+    maxTime: []
   });
 
   const matchedRecipes = useMemo(() => {
-    return rankRecipesByQuery(recipes, q).filter((recipe) => {
+    let baseRecipes = rankRecipesByQuery(recipes, q);
+    
+    // Exact category match if provided in URL
+    if (categoryParam) {
+       baseRecipes = baseRecipes.filter(r => r.category.toLowerCase().includes(categoryParam.toLowerCase()) || categoryParam.toLowerCase().includes(r.category.toLowerCase()));
+    }
+
+    return baseRecipes.filter((recipe) => {
       // Apply filters
       if (activeFilters.difficulty.length > 0 && !activeFilters.difficulty.includes(recipe.difficulty)) {
         return false;
@@ -28,6 +38,12 @@ export default function SearchResults() {
       if (activeFilters.dietary.length > 0) {
         const meetsDietary = activeFilters.dietary.every(diet => recipe.dietary.includes(diet));
         if (!meetsDietary) return false;
+      }
+
+      if (activeFilters.maxTime && activeFilters.maxTime.length > 0) {
+        // e.g. [30, 60]. We want recipe.cookTime <= max of selected times
+        const maxAllowed = Math.max(...activeFilters.maxTime);
+        if (recipe.cookTime > maxAllowed) return false;
       }
 
       return true;

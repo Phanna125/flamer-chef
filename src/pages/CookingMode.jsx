@@ -221,6 +221,40 @@ export default function CookingMode() {
     };
   }, []);
 
+  const playDing = () => {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime); // A5
+      osc.frequency.exponentialRampToValueAtTime(1760, ctx.currentTime + 0.1); // A6
+      gain.gain.setValueAtTime(0.5, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.3);
+    } catch (e) {}
+  };
+
+  const playPop = () => {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.05);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.1);
+    } catch (e) {}
+  };
+
   useEffect(() => {
     if (!isTimerRunning || timeLeft === null || timeLeft === 0) {
       return undefined;
@@ -237,6 +271,7 @@ export default function CookingMode() {
           if (typeof navigator !== 'undefined' && navigator.vibrate) {
             navigator.vibrate([180, 120, 180]);
           }
+          playDing();
           return 0;
         }
 
@@ -277,6 +312,7 @@ export default function CookingMode() {
   const displayedTime = step.timer ? formatTime(timeLeft ?? step.timer) : 'មិនចាំបាច់កំណត់ម៉ោង';
 
   const toggleIngredient = (ingredientName) => {
+    playPop();
     setCheckedIngredients((previous) => (
       previous.includes(ingredientName)
         ? previous.filter((name) => name !== ingredientName)
