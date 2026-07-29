@@ -8,27 +8,25 @@ A modern, responsive full-stack web application designed for discovering, sharin
 
 ```
 flamer-chef/
-├── docs/                        # 📄 Project Documentation & Media Assets
-│   ├── SUPABASE_SETUP.md        # Database setup and configuration guide
-│   └── screenshots/             # Application previews and screenshots
-├── server/                      # ⚙️ Backend Service (Node.js & Express)
+├── frontend/                    # 🎨 Frontend Web Application (React + Vite)
+│   ├── src/                     # React components, context, hooks, pages
+│   ├── public/                  # Static web assets
+│   ├── index.html               # Main HTML template
+│   ├── vite.config.js           # Vite configuration
+│   └── package.json             # Frontend dependencies & scripts
+│
+├── backend/                     # ⚙️ Backend Service (Node.js + Express + Prisma)
 │   ├── prisma/                  # Database schema & migrations
 │   ├── src/                     # Express controllers, routes & middleware
 │   ├── uploads/                 # Uploaded media assets
-│   └── package.json             # Backend dependencies
-├── src/                         # 🎨 Frontend Web Application (React + Vite)
-│   ├── components/              # Shared UI components (Navbar, Footer, etc.)
-│   ├── context/                 # React Contexts (AuthContext, RecipesContext)
-│   ├── data/                    # Static recipe datasets & site links
-│   ├── hooks/                   # Custom React hooks
-│   ├── pages/                   # Application pages (Landing, Home, Search, CookingMode, Admin)
-│   ├── utils/                   # Helper functions & utilities
-│   ├── App.jsx                  # Main routing & application wrapper
-│   └── main.jsx                 # React DOM entry point
+│   └── package.json             # Backend dependencies & scripts
+│
+├── docs/                        # 📄 Project Documentation & Media Assets
+│   ├── SUPABASE_SETUP.md        # Database setup and configuration guide
+│   └── screenshots/             # Application previews and screenshots
 ├── scripts/                     # 🛠️ Utility & database seeding scripts
-├── public/                      # Static assets served directly
-├── index.html                   # Main HTML template
-└── package.json                 # Frontend dependencies & scripts
+├── supabase/                    # 🗄️ Supabase database assets & migrations
+└── package.json                 # 🚀 Root workspace scripts (orchestrating frontend & backend)
 ```
 
 ---
@@ -49,24 +47,32 @@ flamer-chef/
 - Node.js (v18+ recommended)
 - npm or yarn
 
-### 1. Frontend Setup
-```bash
-# Install dependencies
-npm install
+### Quick Start (From Root)
 
-# Start development server
+```bash
+# Install dependencies for both frontend and backend
+npm run install:all
+
+# Start frontend dev server
+npm run dev:frontend
+
+# Start backend dev server
+npm run dev:backend
+```
+
+### Direct Folder Usage
+
+#### 1. Frontend Setup
+```bash
+cd frontend
+npm install
 npm run dev
 ```
 
-### 2. Backend Setup
+#### 2. Backend Setup
 ```bash
-# Navigate to backend directory
-cd server
-
-# Install dependencies
+cd backend
 npm install
-
-# Start backend server
 npm run dev
 ```
 
