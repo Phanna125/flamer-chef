@@ -62,16 +62,41 @@
 
 .search-bar-pill {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: #ffffff;
   border-radius: 999px;
   padding: 6px 6px 6px 18px;
   width: 100%;
-  max-width: 600px;
+  max-width: 660px;
   margin: 0 auto 22px;
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.search-scan-btn {
+  min-height: 44px;
+  min-width: 44px;
+  background: var(--cartoon-accent, #33A1FF);
+  color: #111827;
+  font-weight: 800;
+  padding: 0 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--cartoon-border, #000);
+  box-shadow: 4px 4px 0px var(--cartoon-border, #000);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-scan-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px var(--cartoon-border, #000);
+}
+
+.promo-card-clickable {
+  cursor: pointer;
 }
 
 .search-icon-left {
@@ -276,11 +301,25 @@
   box-shadow: 0 8px 16px rgba(15, 23, 42, 0.06);
 }
 
-.bg-orange-light { background-color: #fef3c7; }
-.bg-blue-light { background-color: #e0e7ff; }
-.bg-yellow-light { background-color: #fef08a; }
-.bg-green-light { background-color: #dcfce7; }
-.bg-red-light { background-color: #fee2e2; }
+.bg-orange-light {
+  background-color: #fef3c7;
+}
+
+.bg-blue-light {
+  background-color: #e0e7ff;
+}
+
+.bg-yellow-light {
+  background-color: #fef08a;
+}
+
+.bg-green-light {
+  background-color: #dcfce7;
+}
+
+.bg-red-light {
+  background-color: #fee2e2;
+}
 
 .category-name {
   font-weight: 700;
@@ -509,9 +548,15 @@
   }
 
   .search-bar-pill {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 8px;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    gap: 6px;
     padding: 5px 5px 5px 14px;
+  }
+
+  .search-scan-btn {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0 10px;
   }
 
   .search-bar-pill input {
@@ -663,23 +708,32 @@
   border: 4px solid var(--cartoon-border);
   box-shadow: 8px 8px 0px var(--cartoon-border);
 }
+
+.anime-theme .hero-background {
+  display: none;
+}
+
 .anime-theme .hero-title {
   font-family: var(--cartoon-font);
   color: var(--cartoon-text-main);
   text-transform: uppercase;
 }
+
 .anime-theme .hero-subtitle {
   color: var(--cartoon-text-muted);
   font-weight: 800;
 }
+
 .anime-theme .search-bar-pill {
   border: 4px solid var(--cartoon-border);
   box-shadow: 6px 6px 0px var(--cartoon-border);
 }
+
 .anime-theme .search-bar-pill input {
   font-family: var(--cartoon-font);
   font-weight: 800;
 }
+
 .anime-theme .search-btn-yellow {
   background: var(--cartoon-secondary);
   color: var(--cartoon-text-main);
@@ -687,6 +741,17 @@
   box-shadow: 4px 4px 0px var(--cartoon-border);
   text-transform: uppercase;
 }
+
+.anime-theme .suggested-tags-wrapper {
+  color: var(--cartoon-text-main);
+  font-weight: 800;
+}
+
+.anime-theme .suggested-tags-wrapper span {
+  color: var(--cartoon-text-main);
+  font-weight: 900;
+}
+
 .anime-theme .suggested-tag-dark {
   background: var(--cartoon-card-bg);
   color: var(--cartoon-text-main);
@@ -694,50 +759,74 @@
   font-weight: 800;
   box-shadow: 4px 4px 0px var(--cartoon-border);
 }
+
 .anime-theme .suggested-tag-dark:hover {
   background: var(--cartoon-primary);
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0px var(--cartoon-border);
 }
+
 .anime-theme .promo-card {
   border: 4px solid var(--cartoon-border);
   box-shadow: 8px 8px 0px var(--cartoon-border);
   background-color: var(--cartoon-accent);
 }
-.anime-theme .promo-card h2, .anime-theme .promo-card p {
+
+.anime-theme .promo-card h2,
+.anime-theme .promo-card p {
   color: #fff;
   text-shadow: 2px 2px 0px #000;
 }
+
 .anime-theme .promo-tag {
   background: var(--cartoon-primary);
   border: 3px solid var(--cartoon-border);
   color: var(--cartoon-text-main);
   box-shadow: 4px 4px 0px var(--cartoon-border);
 }
+
 .anime-theme .promo-action-btn {
   background: var(--cartoon-primary);
   border: 3px solid var(--cartoon-border);
   box-shadow: 4px 4px 0px var(--cartoon-border);
 }
+
 .anime-theme .category-item {
   background: var(--cartoon-card-bg);
   border: 4px solid var(--cartoon-border);
   box-shadow: 6px 6px 0px var(--cartoon-border);
 }
+
 .anime-theme .category-item:hover {
   transform: translate(-2px, -2px);
   box-shadow: 8px 8px 0px var(--cartoon-border);
   background: var(--cartoon-primary);
 }
+
 .anime-theme .category-icon {
   border: 3px solid var(--cartoon-border);
   box-shadow: none;
 }
-.anime-theme .bg-orange-light { background-color: var(--cartoon-primary); }
-.anime-theme .bg-blue-light { background-color: var(--cartoon-accent); }
-.anime-theme .bg-yellow-light { background-color: var(--cartoon-secondary); }
-.anime-theme .bg-green-light { background-color: #4ade80; }
-.anime-theme .bg-red-light { background-color: #f87171; }
+
+.anime-theme .bg-orange-light {
+  background-color: var(--cartoon-primary);
+}
+
+.anime-theme .bg-blue-light {
+  background-color: var(--cartoon-accent);
+}
+
+.anime-theme .bg-yellow-light {
+  background-color: var(--cartoon-secondary);
+}
+
+.anime-theme .bg-green-light {
+  background-color: #4ade80;
+}
+
+.anime-theme .bg-red-light {
+  background-color: #f87171;
+}
 
 .anime-theme .recipe-card-modern {
   background: var(--cartoon-card-bg);
@@ -745,25 +834,116 @@
   box-shadow: 8px 8px 0px var(--cartoon-border);
   border-radius: 16px;
 }
+
 .anime-theme .recipe-card-modern:hover {
   transform: translate(-4px, -4px);
   box-shadow: 12px 12px 0px var(--cartoon-border);
 }
+
 .anime-theme .heart-btn {
   background: var(--cartoon-card-bg);
   border: 3px solid var(--cartoon-border);
   color: var(--cartoon-secondary);
   box-shadow: 4px 4px 0px var(--cartoon-border);
 }
+
 .anime-theme .tag-yellow {
   background: var(--cartoon-primary);
   border: 2px solid var(--cartoon-border);
 }
+
 .anime-theme .tag-dark {
   background: var(--cartoon-card-bg);
   color: var(--cartoon-text-main);
   border: 2px solid var(--cartoon-border);
 }
+
+.home-hidden-input {
+  display: none;
+}
+
+.home-scanner-section {
+  margin-top: 24px;
+}
+
+.home-scanner-compact,
+.home-scanner-loading {
+  padding: 24px 28px;
+  background: linear-gradient(135deg, #fffdf0 0%, #fef9c3 100%);
+}
+
+.home-scanner-compact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.home-scanner-compact:hover {
+  transform: none;
+  box-shadow: var(--cartoon-shadow);
+}
+
+.home-scanner-compact.dragging {
+  background: #fef08a;
+  border-style: dashed;
+}
+
+.home-scanner-compact-copy {
+  max-width: 680px;
+}
+
+.home-scanner-compact-copy h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  margin-bottom: 6px;
+}
+
+.home-scanner-compact-copy p {
+  color: var(--cartoon-text-muted);
+  font-weight: 700;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.home-scanner-compact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.home-scanner-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 120px;
+  font-weight: 800;
+}
+
+.home-spin {
+  animation: home-spinner 0.9s linear infinite;
+}
+
+@keyframes home-spinner {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 960px) {
+  .home-scanner-compact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-scanner-compact,
+  .home-scanner-loading {
+    padding: 18px 16px;
+  }
+}
+
 .anime-theme .recipe-title {
   color: var(--cartoon-text-main);
   font-family: var(--cartoon-font);

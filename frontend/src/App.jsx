@@ -1,5 +1,5 @@
 import { Component } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import HomePage from './pages/HomePage';
 import LandingPage from './pages/LandingPage';
@@ -76,6 +76,7 @@ function AppContent() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/home" element={<HomePage />} />
             <Route path="/search" element={<SearchResults />} />
+            <Route path="/scan" element={<Navigate to="/home?scan=1" replace />} />
             <Route path="/recipe/:id" element={<RecipeDetail />} />
             <Route path="/cooking/:id" element={<CookingMode />} />
             <Route path="/admin" element={<AdminPage />} />

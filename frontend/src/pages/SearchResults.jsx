@@ -1,7 +1,8 @@
 /* eslint-disable react-hooks/preserve-manual-memoization */
 import { useMemo, useState } from 'react';
 
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { Camera } from 'lucide-react';
 import RecipeCard from '../components/RecipeCard';
 import FilterSidebar from '../components/FilterSidebar';
 import { useRecipes } from '../hooks/useRecipes';
@@ -20,7 +21,7 @@ export default function SearchResults() {
 
 
   const categoryParam = searchParams.get('category');
-  
+
   const [activeFilters, setActiveFilters] = useState({
     difficulty: [],
     dietary: [],
@@ -31,10 +32,10 @@ export default function SearchResults() {
 
 
     let baseRecipes = rankRecipesByQuery(recipes, q);
-    
+
     // Exact category match if provided in URL
     if (categoryParam) {
-       baseRecipes = baseRecipes.filter(r => r.category.toLowerCase().includes(categoryParam.toLowerCase()) || categoryParam.toLowerCase().includes(r.category.toLowerCase()));
+      baseRecipes = baseRecipes.filter(r => r.category.toLowerCase().includes(categoryParam.toLowerCase()) || categoryParam.toLowerCase().includes(r.category.toLowerCase()));
     }
 
     return baseRecipes.filter((recipe) => {
@@ -42,7 +43,7 @@ export default function SearchResults() {
       if (activeFilters.difficulty.length > 0 && !activeFilters.difficulty.includes(recipe.difficulty)) {
         return false;
       }
-      
+
       if (activeFilters.dietary.length > 0) {
         const meetsDietary = activeFilters.dietary.every(diet => recipe.dietary.includes(diet));
         if (!meetsDietary) return false;
@@ -65,14 +66,20 @@ export default function SearchResults() {
 
   return (
     <div className="search-results-page container">
-      
+
       <div className="search-header">
-        <h1 className="search-title">
-          {searchIngredients.length > 0
-            ? `Found ${matchedRecipes.length} recipes for your ingredients`
-            : 'Explore Our Full Collection'
-          }
-        </h1>
+        <div className="search-header-row">
+          <h1 className="search-title">
+            {searchIngredients.length > 0
+              ? `Found ${matchedRecipes.length} recipes for your ingredients`
+              : 'Explore Our Full Collection'
+            }
+          </h1>
+          <Link to="/home?scan=1" className="btn-primary search-scan-cta">
+            <Camera size={18} />
+            Fridge Eye
+          </Link>
+        </div>
         {searchIngredients.length > 0 && (
           <div className="search-ingredients-display" style={{ marginTop: '12px' }}>
             <span style={{ color: '#A8A29E' }}>Cooking with: </span>
@@ -94,14 +101,14 @@ export default function SearchResults() {
         <div className="search-sidebar-wrapper">
           <FilterSidebar onFilterChange={handleFilterChange} />
         </div>
-        
+
         <div className="recipes-grid">
           {matchedRecipes.length > 0 ? (
             matchedRecipes.map(recipe => (
-              <RecipeCard 
-                key={recipe.id} 
-                recipe={recipe} 
-                matchPercentage={recipe.matchPercentage} 
+              <RecipeCard
+                key={recipe.id}
+                recipe={recipe}
+                matchPercentage={recipe.matchPercentage}
               />
             ))
           ) : (
@@ -112,7 +119,7 @@ export default function SearchResults() {
           )}
         </div>
       </div>
-      
+
     </div>
   );
 }

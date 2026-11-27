@@ -7,6 +7,18 @@
   margin-bottom: 40px;
 }
 
+.search-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.search-scan-cta {
+  white-space: nowrap;
+}
+
 .search-title {
   font-size: 2.5rem;
   color: var(--cream-50);

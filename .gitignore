@@ -13,6 +13,9 @@ node_modules
 dist
 dist-ssr
 frontend/dist
+frontend/public/ort/
+frontend/public/detect.ipynb
+frontend/public/model/*.pt
 backend/uploads/*
 !backend/uploads/.gitkeep
 

@@ -4,8 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "sync:wasm": "node scripts/sync-ort-wasm.mjs",
+    "predev": "npm run sync:wasm",
     "dev": "vite",
     "start:dev": "vite",
+    "prebuild": "npm run sync:wasm",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -17,6 +20,7 @@
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.0",
     "lucide-react": "^0.577.0",
+    "onnxruntime-web": "^1.31.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-router-dom": "^7.13.1",

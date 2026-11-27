@@ -10,15 +10,49 @@ const TERM_ALIASES = [
   ['rice', 'rice', 'បាយ'],
   ['soup', 'soup', 'stew', 'ស៊ុប', 'សម្ល'],
   ['curry', 'curry', 'ការី'],
-  ['ginger', 'ginger', 'ខ្ញី'],
+  ['ginger', 'ginger', 'fresh ginger', 'ខ្ញី', 'ខ្ញីស្រស់'],
   ['basil', 'basil', 'holy basil', 'ម្ជូរព្រៃ', 'ជីរនាងវង'],
+  ['garlic', 'garlic', 'ខ្ទឹមស'],
+  ['tomato', 'tomato', 'tomatoes', 'ប៉េងប៉ោះ'],
+  ['cucumber', 'cucumber', 'ត្រសក់'],
+  ['lemon', 'lemon', 'lime', 'ក្រូចឆ្មារ'],
+  ['kumquat', 'kumquat', 'ក្រូចឆ្មារតូច', 'lime', 'ក្រូចឆ្មារ'],
+  ['onion', 'onion', 'onions', 'shallot', 'shallots', 'ខ្ទឹមបារាំង'],
+  ['carrot', 'carrot', 'carrots', 'ការ៉ុត'],
+  ['cabbage', 'cabbage', 'ស្ពៃក្ដោប'],
+  ['cauliflower', 'cauliflower', 'broccoli', 'ផ្កាខាត់ណា'],
+  ['potato', 'potato', 'potatoes', 'ដំឡូងបារាំង'],
+  ['bell_pepper', 'bell pepper', 'bell_pepper', 'sweet pepper', 'ម្ទេសប្លោក'],
+  ['small_pepper', 'small pepper', 'small_pepper', 'chili', 'chilli', 'ម្ទេស'],
 ];
+
+const VEGETABLE_FALLBACK_KEYS = new Set([
+  'carrot',
+  'ការ៉ុត',
+  'cabbage',
+  'ស្ពៃក្ដោប',
+  'cauliflower',
+  'ផ្កាខាត់ណា',
+  'onion',
+  'ខ្ទឹមបារាំង',
+  'potato',
+  'ដំឡូងបារាំង',
+  'bell pepper',
+  'bell_pepper',
+  'ម្ទេសប្លោក',
+  'small pepper',
+  'small_pepper',
+  'chili',
+  'chilli',
+  'ម្ទេស',
+]);
 
 const ALIAS_LOOKUP = TERM_ALIASES.reduce((lookup, aliases) => {
   const normalizedAliases = aliases.map((alias) => normalizeText(alias));
 
   normalizedAliases.forEach((alias) => {
-    lookup.set(alias, normalizedAliases);
+    const existing = lookup.get(alias) || [];
+    lookup.set(alias, uniqueValues([...existing, ...normalizedAliases]));
   });
 
   return lookup;
@@ -53,8 +87,11 @@ function expandTerm(term) {
   const directAliases = ALIAS_LOOKUP.get(normalizedTerm) || [normalizedTerm];
   const wordParts = normalizedTerm.split(' ').filter((part) => part.length > 1);
   const expandedWords = wordParts.flatMap((part) => ALIAS_LOOKUP.get(part) || [part]);
+  const fallbackVegetable = VEGETABLE_FALLBACK_KEYS.has(normalizedTerm)
+    ? ['mixed vegetables', 'បន្លែចម្រុះ']
+    : [];
 
-  return uniqueValues([normalizedTerm, ...directAliases, ...expandedWords]);
+  return uniqueValues([normalizedTerm, ...directAliases, ...expandedWords, ...fallbackVegetable]);
 }
 
 function getSearchGroups(query) {
